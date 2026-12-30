@@ -1,130 +1,10 @@
 import Image from "next/image"
 import { MoreVertical, Lock, FileSpreadsheet, BarChart, PieChart, Database, FileText, FileCode } from "lucide-react"
 import Link from "next/link"
+import { datasets } from "@/lib/datasets"
 
-export function DatasetsList() {
-  const datasets = [
-    {
-      id: 1,
-      title: "Intellectual Engagement",
-      author: "Waqar Ali",
-      updatedDays: 8,
-      usability: 10.0,
-      size: "153 KB",
-      type: "tabular",
-      typeLabel: "Tabular Data",
-      icons: ["excel", "chart"],
-      downloads: 16,
-      isPrivate: true,
-      isRestricted: true,
-      image: "/images/student-demographics.jpeg",
-    },
-    {
-      id: 2,
-      title: "Career Readiness",
-      author: "Pushpil Katibol",
-      updatedDays: 11,
-      usability: 7.1,
-      size: "2 MB",
-      type: "relational",
-      typeLabel: "Relational",
-      icons: ["excel", "pie", "database"],
-      downloads: 18,
-      isPrivate: false,
-      isRestricted: false,
-      image: "/images/alumni-careers.jpeg",
-    },
-    {
-      id: 3,
-      title: "Academic Success",
-      author: "Hari Gopikha",
-      updatedDays: 16,
-      usability: 8.9,
-      size: "598 KB",
-      type: "analytics",
-      typeLabel: "Analytics",
-      icons: ["excel", "database", "chart"],
-      downloads: 15,
-      isPrivate: true,
-      isRestricted: true,
-      image: "/images/student-success.jpeg",
-    },
-    {
-      id: 4,
-      title: "Chatbots' Impact on University Learning",
-      author: "Joseph Demeo",
-      updatedDays: 9,
-      usability: 9.4,
-      size: "484 KB",
-      type: "visualization",
-      typeLabel: "Visualization",
-      icons: ["excel", "pie", "chart"],
-      downloads: 9,
-      isPrivate: false,
-      isRestricted: false,
-      image: "/images/course-enrollment.jpeg",
-    },
-    {
-      id: 5,
-      title: "Student Enrollment Patterns",
-      author: "Maria Rodriguez",
-      updatedDays: 5,
-      usability: 8.7,
-      size: "1.2 MB",
-      type: "documents",
-      typeLabel: "Documents",
-      icons: ["document"],
-      downloads: 23,
-      isPrivate: false,
-      isRestricted: true,
-      image: "/images/enrollment-analytics.jpeg",
-    },
-    {
-      id: 6,
-      title: "Campus Resource Utilization",
-      author: "David Chen",
-      updatedDays: 3,
-      usability: 9.2,
-      size: "876 KB",
-      type: "raw",
-      typeLabel: "Raw Data",
-      icons: ["code", "database"],
-      downloads: 7,
-      isPrivate: true,
-      isRestricted: true,
-      image: "/images/campus-resource-utilization.jpeg",
-    },
-    {
-      id: 7,
-      title: "Faculty Research Output",
-      author: "Sarah Johnson",
-      updatedDays: 12,
-      usability: 8.5,
-      size: "3.4 MB",
-      type: "analytics",
-      typeLabel: "Analytics",
-      icons: ["chart", "pie"],
-      downloads: 31,
-      isPrivate: false,
-      isRestricted: false,
-      image: "/images/powerbi-thumbnail.jpeg",
-    },
-    {
-      id: 8,
-      title: "Library Resource Usage",
-      author: "Michael Brown",
-      updatedDays: 7,
-      usability: 7.8,
-      size: "1.7 MB",
-      type: "tabular",
-      typeLabel: "Tabular Data",
-      icons: ["excel", "database"],
-      downloads: 14,
-      isPrivate: true,
-      isRestricted: true,
-      image: "/images/library-resource-usage.jpeg",
-    },
-  ]
+export function DatasetsList({ type }: { type?: string }) {
+  const visibleDatasets = type ? datasets.filter((dataset) => dataset.type === type) : datasets
 
   const getTypeColor = (type: string) => {
     const colors = {
@@ -152,7 +32,7 @@ export function DatasetsList() {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {datasets.map((dataset) => (
+      {visibleDatasets.map((dataset) => (
         <div
           key={dataset.id}
           className="border rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow"
@@ -242,7 +122,7 @@ export function DatasetsList() {
                     : "bg-contoso-blue hover:bg-contoso-blue/90 text-white"
                 }`}
               >
-                {dataset.isRestricted ? "Request Access" : "Access Now"}
+                {dataset.isRestricted ? "View access requirements" : "View dataset details"}
               </Link>
             </div>
           </div>

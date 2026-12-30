@@ -1,7 +1,7 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { useSearchParams } from "next/navigation"
+import { useState } from "react"
+import { useParams } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -14,24 +14,13 @@ import { RequestAccessForm } from "@/components/request-access/request-form"
 import { RequestAccessHeader } from "@/components/request-access/request-header"
 import { RequestAccessAuth } from "@/components/request-access/request-auth"
 
-export default function RequestAccessPage({ params }: { params: { id: string } }) {
-  const productId = Number.parseInt(params.id)
+export default function RequestAccessPage() {
+  const { id } = useParams<{ id: string }>()
+  const productId = Number.parseInt(id, 10)
   const { data: session, status } = useSession()
-  const searchParams = useSearchParams()
 
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
-
-  // Check if we're returning from authentication
-  const authSuccess = searchParams.get("auth") === "success"
-
-  useEffect(() => {
-    // Wait for session to be loaded
-    if (status !== "loading") {
-      setIsLoading(false)
-    }
-  }, [status])
+  const [requestId, setRequestId] = useState<number | null>(null)
 
   // Product data mapping - matches the products from discover and popular sections
   const getProductData = (id: number) => {
@@ -107,14 +96,14 @@ export default function RequestAccessPage({ params }: { params: { id: string } }
     // Simulate API call
     setTimeout(() => {
       setIsSubmitting(false)
-      setIsSubmitted(true)
+      setRequestId(Math.floor(Math.random() * 10000))
 
       // In a real app, you would submit the form data to your backend
       console.log("Form submitted:", formData)
     }, 1500)
   }
 
-  if (isSubmitted) {
+  if (requestId !== null) {
     return (
       <div className="flex flex-col min-h-screen bg-gray-50">
         <Header />
@@ -136,7 +125,7 @@ export default function RequestAccessPage({ params }: { params: { id: string } }
                 <div className="space-y-4">
                   <Alert>
                     <Info className="h-4 w-4" />
-                    <AlertTitle>Request ID: REQ-{Math.floor(Math.random() * 10000)}</AlertTitle>
+                    <AlertTitle>Request ID: REQ-{requestId}</AlertTitle>
                     <AlertDescription>
                       Your request has been sent to the data steward for review. You will be notified via email when a
                       decision has been made.
@@ -151,7 +140,6 @@ export default function RequestAccessPage({ params }: { params: { id: string } }
                         If approved, you may need additional approvals from {product.requiredApprovals.join(", ")}
                       </li>
                       <li>Once all approvals are complete, you will receive access credentials</li>
-                      <li>You can check the status of your request in your account dashboard</li>
                     </ol>
                   </div>
                 </div>
@@ -164,7 +152,7 @@ export default function RequestAccessPage({ params }: { params: { id: string } }
                   </Link>
                 </Button>
                 <Button asChild>
-                  <Link href="/dashboard">View Request Status</Link>
+                  <Link href={`/discover/product/${productId}`}>View Product</Link>
                 </Button>
               </CardFooter>
             </Card>
@@ -190,7 +178,7 @@ export default function RequestAccessPage({ params }: { params: { id: string } }
 
           <RequestAccessHeader product={product} />
 
-          {isLoading ? (
+          {status === "loading" ? (
             <div className="flex justify-center items-center py-12">
               <Loader2 className="h-8 w-8 text-gray-400 animate-spin" />
               <span className="ml-2 text-gray-600">Loading...</span>

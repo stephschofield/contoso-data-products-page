@@ -4,7 +4,12 @@ import { SessionProvider } from "@/components/session-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "https://contoso-data-products.com"
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Explore University Data Products - University of Contoso",
   description:
     "Discover and access comprehensive university datasets, interactive dashboards, and analytics tools for research, teaching, and administrative decision-making.",
@@ -15,14 +20,14 @@ export const metadata: Metadata = {
     title: "Explore University Data Products - University of Contoso",
     description:
       "Discover and access comprehensive university datasets, interactive dashboards, and analytics tools for research, teaching, and administrative decision-making.",
-    url: "https://contoso-data-products.com",
+    url: siteUrl,
     siteName: "University of Contoso Data Products",
     images: [
       {
-        url: "/images/site-preview.png",
-        width: 1200,
-        height: 630,
-        alt: "University of Contoso Data Products - Main Page Preview",
+        url: "/data-visualization-dashboard.png",
+        width: 1024,
+        height: 574,
+        alt: "University of Contoso data visualization dashboard",
       },
     ],
     locale: "en_US",
@@ -32,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Explore University Data Products - University of Contoso",
     description: "Discover and access comprehensive university datasets, interactive dashboards, and analytics tools.",
-    images: ["/images/site-preview.png"],
+    images: ["/data-visualization-dashboard.png"],
   },
   robots: {
     index: true,
