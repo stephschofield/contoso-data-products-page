@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { Lock, Users, Clock, ExternalLink } from "lucide-react"
 import Link from "next/link"
 
-export function DiscoverProducts() {
+export function DiscoverProducts({ ids }: { ids?: number[] }) {
   const products = [
     {
       id: 1,
@@ -74,9 +74,11 @@ export function DiscoverProducts() {
     },
   ]
 
+  const visibleProducts = ids ? products.filter((product) => ids.includes(product.id)) : products
+
   return (
     <div className="space-y-4">
-      {products.map((product) => (
+      {visibleProducts.map((product) => (
         <div
           key={product.id}
           className="bg-white rounded-lg border border-gray-200 p-4 hover:border-contoso-blue hover:shadow-sm transition-all"

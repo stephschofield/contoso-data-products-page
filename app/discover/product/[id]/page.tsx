@@ -6,9 +6,9 @@ import { ProductContent } from "@/components/discover/product-content"
 import { ProductAccess } from "@/components/discover/product-access"
 import { ProductRelated } from "@/components/discover/product-related"
 
-export default function ProductPage({ params }: { params: { id: string } }) {
-  // In a real app, you would fetch the product data based on the ID
-  const productId = Number.parseInt(params.id)
+export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const productId = Number.parseInt(id, 10)
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-50">
