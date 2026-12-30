@@ -4,9 +4,12 @@ import { SessionProvider } from "@/components/session-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
 
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "https://contoso-data-products.com"
+// Vercel may select the inactive custom domain for social preview URLs.
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
+const siteUrl =
+  productionHost && productionHost !== "contoso-data-products.com"
+    ? `https://${productionHost}`
+    : "https://contoso-data-products.vercel.app"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
