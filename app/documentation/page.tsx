@@ -1,4 +1,3 @@
-import Link from "next/link"
 import Image from "next/image"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -84,7 +83,7 @@ export default function DocumentationPage() {
                     <h2 className="text-3xl font-bold mb-4">Getting Started with Azure Resource Deployment</h2>
                     <p className="text-gray-600 mb-6">
                       Our platform simplifies the process of deploying Azure resources using Infrastructure as Code
-                      (IaC). Whether you prefer Terraform or Bicep, we've got you covered with streamlined workflows and
+                      (IaC). Whether you prefer Terraform or Bicep, we&apos;ve got you covered with streamlined workflows and
                       best practices.
                     </p>
 
@@ -103,7 +102,7 @@ export default function DocumentationPage() {
                             compatible IaC tool.
                           </p>
                           <Button asChild>
-                            <Link href="/deploy-azure-resources?method=terraform">Get Started with Terraform</Link>
+                            <a href="https://learn.microsoft.com/en-us/azure/developer/terraform/overview">Get Started with Terraform</a>
                           </Button>
                         </CardContent>
                       </Card>
@@ -118,11 +117,11 @@ export default function DocumentationPage() {
                         </CardHeader>
                         <CardContent>
                           <p className="text-sm text-gray-600 mb-4">
-                            Use Bicep to deploy and manage your Azure resources with a native Azure IaC language that's
+                            Use Bicep to deploy and manage your Azure resources with a native Azure IaC language that&apos;s
                             simpler than ARM templates.
                           </p>
                           <Button asChild>
-                            <Link href="/deploy-azure-resources?method=bicep">Get Started with Bicep</Link>
+                            <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview">Get Started with Bicep</a>
                           </Button>
                         </CardContent>
                       </Card>
@@ -132,7 +131,7 @@ export default function DocumentationPage() {
                     <ol className="list-decimal list-inside space-y-4 text-gray-600 mb-6">
                       <li>
                         <span className="font-medium text-gray-900">Choose your deployment method</span> - Select either
-                        Terraform or Bicep based on your team's expertise and requirements.
+                        Terraform or Bicep based on your team&apos;s expertise and requirements.
                       </li>
                       <li>
                         <span className="font-medium text-gray-900">Select your resource type</span> - Choose between
@@ -234,7 +233,7 @@ export default function DocumentationPage() {
                     </CardHeader>
                     <CardContent>
                       <p className="text-sm text-gray-600 mb-4">
-                        Explore our interactive landing page for a visual overview of our platform's capabilities.
+                        Explore our interactive landing page for a visual overview of our platform&apos;s capabilities.
                       </p>
                       <Button variant="outline" className="w-full" asChild>
                         <a
@@ -346,7 +345,7 @@ export default function DocumentationPage() {
                             </div>
 
                             <Button asChild>
-                              <Link href="/deploy-azure-resources?type=fabric">Deploy Fabric Resources</Link>
+                              <a href="https://learn.microsoft.com/en-us/fabric/enterprise/buy-capacity">Fabric Capacity Guide</a>
                             </Button>
                           </div>
                         </CardContent>
@@ -387,7 +386,7 @@ export default function DocumentationPage() {
                             </div>
 
                             <Button asChild>
-                              <Link href="/deploy-azure-resources?type=azure">Deploy Azure Resources</Link>
+                              <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resources-portal">Azure Resource Guide</a>
                             </Button>
                           </div>
                         </CardContent>
@@ -602,7 +601,7 @@ export default function DocumentationPage() {
                           <div className="space-y-4">
                             <p className="text-sm text-gray-600">
                               This guide will walk you through the process of deploying a Microsoft Fabric workspace
-                              using Terraform. You'll learn how to configure the workspace, set up permissions, and
+                              using Terraform. You&apos;ll learn how to configure the workspace, set up permissions, and
                               deploy it to your Azure subscription.
                             </p>
                             <Button>Read Guide</Button>
@@ -619,7 +618,7 @@ export default function DocumentationPage() {
                           <div className="space-y-4">
                             <p className="text-sm text-gray-600">
                               This guide will walk you through the process of deploying a complete web application stack
-                              using Bicep. You'll learn how to set up an App Service, SQL Database, and Storage Account
+                              using Bicep. You&apos;ll learn how to set up an App Service, SQL Database, and Storage Account
                               for your web application.
                             </p>
                             <Button>Read Guide</Button>
@@ -637,7 +636,7 @@ export default function DocumentationPage() {
                     </CardHeader>
                     <CardContent>
                       <p className="text-sm text-gray-600 mb-4">
-                        Explore our interactive landing page for a visual overview of our platform's capabilities.
+                        Explore our interactive landing page for a visual overview of our platform&apos;s capabilities.
                       </p>
                       <Button variant="outline" className="w-full" asChild>
                         <a
@@ -805,7 +804,7 @@ export default function DocumentationPage() {
                       <CardContent>
                         <div className="space-y-4">
                           <p className="text-sm text-gray-600">
-                            Our API uses OAuth 2.0 for authentication. You'll need to obtain an access token from our
+                            Our API uses OAuth 2.0 for authentication. You&apos;ll need to obtain an access token from our
                             authentication service before making API requests.
                           </p>
 
