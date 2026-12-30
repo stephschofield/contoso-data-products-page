@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -206,11 +207,11 @@ export default function DocumentationPage() {
                         </CardHeader>
                         <CardContent>
                           <p className="text-sm text-gray-600 mb-4">
-                            Access our open-source code, sample templates, and contribute to our project.
+                            Browse the Contoso data products source code and contribute on GitHub.
                           </p>
                           <Button variant="outline" className="w-full" asChild>
                             <a
-                              href="https://github.com/microsoft/cloud-fabric-deployment"
+                              href="https://github.com/stephschofield/contoso-data-products-page"
                               target="_blank"
                               rel="noopener noreferrer"
                               className="flex items-center justify-center gap-2"
@@ -236,8 +237,8 @@ export default function DocumentationPage() {
                         Explore our interactive landing page for a visual overview of our platform&apos;s capabilities.
                       </p>
                       <Button variant="outline" className="w-full" asChild>
-                        <a
-                          href="https://contoso-data-products.com"
+                        <Link
+                          href="/"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center justify-center gap-2"
@@ -245,7 +246,7 @@ export default function DocumentationPage() {
                           <Globe className="h-4 w-4" />
                           Visit Landing Page
                           <ExternalLink className="h-3 w-3 ml-1" />
-                        </a>
+                        </Link>
                       </Button>
                     </CardContent>
                   </Card>
@@ -639,8 +640,8 @@ export default function DocumentationPage() {
                         Explore our interactive landing page for a visual overview of our platform&apos;s capabilities.
                       </p>
                       <Button variant="outline" className="w-full" asChild>
-                        <a
-                          href="https://contoso-data-products.com"
+                        <Link
+                          href="/"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center justify-center gap-2"
@@ -648,7 +649,7 @@ export default function DocumentationPage() {
                           <Globe className="h-4 w-4" />
                           Visit Landing Page
                           <ExternalLink className="h-3 w-3 ml-1" />
-                        </a>
+                        </Link>
                       </Button>
                     </CardContent>
                   </Card>
@@ -659,11 +660,11 @@ export default function DocumentationPage() {
                     </CardHeader>
                     <CardContent>
                       <p className="text-sm text-gray-600 mb-4">
-                        Access our open-source code, sample templates, and contribute to our project.
+                        Browse the Contoso data products source code and contribute on GitHub.
                       </p>
                       <Button variant="outline" className="w-full" asChild>
                         <a
-                          href="https://github.com/microsoft/cloud-fabric-deployment"
+                          href="https://github.com/stephschofield/contoso-data-products-page"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center justify-center gap-2"
@@ -721,8 +722,8 @@ export default function DocumentationPage() {
                   <div>
                     <h2 className="text-3xl font-bold mb-4">API Reference</h2>
                     <p className="text-gray-600 mb-6">
-                      Our platform provides a comprehensive API for programmatic access to deployment functionality.
-                      Below is the reference documentation for our API endpoints.
+                      These examples illustrate a deployment API. This demo has no live deployment or token endpoints.
+                      Use sample values only and keep real credentials private.
                     </p>
 
                     <div className="space-y-6">
@@ -739,7 +740,7 @@ export default function DocumentationPage() {
                                 Retrieve a list of all deployments for the authenticated user.
                               </p>
                               <div className="bg-gray-50 p-3 rounded-md text-sm font-mono">
-                                GET https://api.contoso-data-products.com/api/deployments
+                                GET https://api.example.com/api/deployments
                               </div>
                             </div>
 
@@ -749,7 +750,7 @@ export default function DocumentationPage() {
                                 Create a new deployment with the specified configuration.
                               </p>
                               <div className="bg-gray-50 p-3 rounded-md text-sm font-mono">
-                                POST https://api.contoso-data-products.com/api/deployments
+                                POST https://api.example.com/api/deployments
                               </div>
                             </div>
 
@@ -757,7 +758,7 @@ export default function DocumentationPage() {
                               <h4 className="font-medium mb-2">GET /api/deployments/{"{id}"}</h4>
                               <p className="text-sm text-gray-600 mb-2">Retrieve details for a specific deployment.</p>
                               <div className="bg-gray-50 p-3 rounded-md text-sm font-mono">
-                                GET https://api.contoso-data-products.com/api/deployments/123
+                                GET https://api.example.com/api/deployments/123
                               </div>
                             </div>
                           </div>
@@ -777,7 +778,7 @@ export default function DocumentationPage() {
                                 Retrieve a list of all available deployment templates.
                               </p>
                               <div className="bg-gray-50 p-3 rounded-md text-sm font-mono">
-                                GET https://api.contoso-data-products.com/api/templates
+                                GET https://api.example.com/api/templates
                               </div>
                             </div>
 
@@ -785,7 +786,7 @@ export default function DocumentationPage() {
                               <h4 className="font-medium mb-2">GET /api/templates/{"{id}"}</h4>
                               <p className="text-sm text-gray-600 mb-2">Retrieve details for a specific template.</p>
                               <div className="bg-gray-50 p-3 rounded-md text-sm font-mono">
-                                GET https://api.contoso-data-products.com/api/templates/fabric-workspace
+                                GET https://api.example.com/api/templates/fabric-workspace
                               </div>
                             </div>
                           </div>
@@ -804,14 +805,13 @@ export default function DocumentationPage() {
                       <CardContent>
                         <div className="space-y-4">
                           <p className="text-sm text-gray-600">
-                            Our API uses OAuth 2.0 for authentication. You&apos;ll need to obtain an access token from our
-                            authentication service before making API requests.
+                            This example shows how an OAuth 2.0 client would request an access token.
                           </p>
 
                           <div className="bg-gray-50 p-4 rounded-md">
                             <h4 className="font-medium mb-2">Example Request</h4>
                             <pre className="text-sm font-mono overflow-x-auto p-2 bg-gray-100 rounded">
-                              {`curl -X POST https://api.contoso-data-products.com/oauth/token \\
+                              {`curl -X POST https://api.example.com/oauth/token \\
   -H "Content-Type: application/json" \\
   -d '{
     "client_id": "YOUR_CLIENT_ID",
