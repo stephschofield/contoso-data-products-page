@@ -17,7 +17,7 @@ export function HeroSection() {
                 and administrative decision-making.
               </p>
             </div>
-            <div className="flex flex-col gap-4 min-[400px]:flex-row">
+            <div className="flex flex-col gap-4 sm:flex-row">
               <Button asChild size="lg" className="px-10 py-6 text-lg bg-contoso-orange hover:bg-contoso-orange/90">
                 <Link href="/discover">Explore Data Products</Link>
               </Button>

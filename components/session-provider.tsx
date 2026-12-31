@@ -1,12 +1,23 @@
 "use client"
 
 import { SessionProvider as NextAuthSessionProvider } from "next-auth/react"
-import type { ReactNode } from "react"
+import { createContext, useContext, type ReactNode } from "react"
+
+const SignInAvailability = createContext(false)
+
+export function useSignInAvailable() {
+  return useContext(SignInAvailability)
+}
 
 interface SessionProviderProps {
   children: ReactNode
+  signInAvailable: boolean
 }
 
-export function SessionProvider({ children }: SessionProviderProps) {
-  return <NextAuthSessionProvider>{children}</NextAuthSessionProvider>
+export function SessionProvider({ children, signInAvailable }: SessionProviderProps) {
+  return (
+    <SignInAvailability.Provider value={signInAvailable}>
+      <NextAuthSessionProvider session={signInAvailable ? undefined : null}>{children}</NextAuthSessionProvider>
+    </SignInAvailability.Provider>
+  )
 }

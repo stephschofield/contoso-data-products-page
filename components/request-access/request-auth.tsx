@@ -1,5 +1,7 @@
 "use client"
 
+import { useSignInAvailable } from "@/components/session-provider"
+import { SignInUnavailable } from "@/components/sign-in-unavailable"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
@@ -12,7 +14,8 @@ interface RequestAccessAuthProps {
 }
 
 export function RequestAccessAuth({ productId }: RequestAccessAuthProps) {
-  // Create the callback URL
+  if (!useSignInAvailable()) return <SignInUnavailable />
+
   const callbackUrl = `/request-access/${productId}?auth=success`
 
   const handleSignIn = () => {

@@ -1,3 +1,4 @@
+import { authOptions } from "@/lib/auth-options"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -11,9 +12,11 @@ export default function UnauthorizedPage() {
           <CardDescription>You need an account with the required role to view this page.</CardDescription>
         </CardHeader>
         <CardContent className="flex gap-3">
-          <Button asChild>
-            <Link href="/auth/signin">Sign in</Link>
-          </Button>
+          {authOptions.providers.length > 0 && (
+            <Button asChild>
+              <Link href="/auth/signin">Sign in</Link>
+            </Button>
+          )}
           <Button asChild variant="outline">
             <Link href="/">Return home</Link>
           </Button>
