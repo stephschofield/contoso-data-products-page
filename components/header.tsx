@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { useSignInAvailable } from "@/components/session-provider"
@@ -56,9 +57,9 @@ export function Header() {
           <Link href="/documentation" className="text-sm font-medium text-gray-700 hover:text-contoso-orange">
             Documentation
           </Link>
-          <Link href="/help" className="text-sm font-medium text-gray-700 hover:text-contoso-orange">
+          <CatalogLink href="/help#support" className="text-sm font-medium text-gray-700 hover:text-contoso-orange">
             Support
-          </Link>
+          </CatalogLink>
 
           {!signInAvailable ? (
             <Link href="/auth/signin" className="text-sm text-gray-600 underline underline-offset-4">

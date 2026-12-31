@@ -1,4 +1,4 @@
-import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 import { Button } from "@/components/ui/button"
 import { PreviewLink } from "./preview-link"
 import type { Product } from "@/lib/products"
@@ -12,7 +12,7 @@ export function ProductAccess({ product }: { product: Product }) {
           <>
             <p>Restricted access requires sign-in and approval from the data steward and department head.</p>
             <Button asChild className="w-full">
-              <Link href={`/request-access/${product.id}`}>Request Now</Link>
+              <CatalogLink href={`/request-access/${product.id}`}>Request Now</CatalogLink>
             </Button>
           </>
         ) : (
@@ -21,7 +21,7 @@ export function ProductAccess({ product }: { product: Product }) {
             <PreviewLink />
           </>
         )}
-        <Link href="/help#access" className="block underline">How access works</Link>
+        <CatalogLink href="/help#access" className="block underline">How access works</CatalogLink>
       </div>
     </section>
   )

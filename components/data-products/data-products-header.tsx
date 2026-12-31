@@ -1,3 +1,4 @@
+import { CatalogLink } from "@/components/catalog-link"
 import Image from "next/image"
 
 export function DataProductsHeader() {
@@ -7,9 +8,9 @@ export function DataProductsHeader() {
         <h2 className="text-3xl font-bold text-[#9e1b32]">Data Products</h2>
         <p className="text-gray-600 mt-2 max-w-2xl">
           Discover ready-to-use data products for insights and analysis across your organization.{" "}
-          <a href="/help#browsing" className="text-[#9e1b32] hover:underline">
+          <CatalogLink href="/help#browsing" className="text-[#9e1b32] hover:underline">
             Learn more
-          </a>{" "}
+          </CatalogLink>{" "}
           about data products and how to use them.
         </p>
       </div>

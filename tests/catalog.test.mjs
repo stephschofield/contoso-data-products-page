@@ -12,6 +12,10 @@ async function page(route) {
   return html
 }
 
+function links(html) {
+  return [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((match) => new URL(match[1].replaceAll("&amp;", "&"), origin))
+}
+
 const products = [
   "Student Demographics Analysis",
   "Enrollment Analytics",
@@ -30,9 +34,8 @@ test("each product card, detail page and access request identify the same produc
   for (const [index, title] of products.entries()) {
     const id = index + 1
     const route = `/discover/product/${id}`
-    for (const html of [catalog, discovery]) {
-      assert.ok(html.includes(`href="${route}"`), route)
-    }
+    assert.ok(discovery.includes(`href="${route}"`), route)
+    assert.ok(catalog.includes(`href="${route}?from=%2Fdata-products"`), route)
     for (const path of [route, `/request-access/${id}`]) {
       const html = await page(path)
       assert.equal(html.match(/<h1[^>]*>([^<]+)<\/h1>/)?.[1], title, path)
@@ -48,10 +51,14 @@ test("all datasets, types, and product categories have working destinations", as
     assert.match(html, /href="\/datasets\/type\//)
   }
   for (const type of ["tabular", "relational", "analytics", "visualization", "documents", "raw"]) {
-    assert.match(await page(`/datasets/type/${type}`), /href="\/datasets\/\d+"/)
+    const path = `/datasets/type/${type}`
+    const items = links(await page(path)).filter((url) => /^\/datasets\/\d+$/.test(url.pathname))
+    assert.ok(items.length > 0 && items.every((url) => url.searchParams.get("from") === path), path)
   }
   for (const group of ["datasets", "dashboards", "reports", "demographics", "geospatial", "apis", "data-models", "visualizations"]) {
-    assert.match(await page(`/discover/category/${group}`), /href="\/discover\/product\/\d+"/)
+    const path = `/discover/category/${group}`
+    const items = links(await page(path)).filter((url) => /^\/discover\/product\/\d+$/.test(url.pathname))
+    assert.ok(items.length > 0 && items.every((url) => url.searchParams.get("from") === path), path)
   }
 })
 
@@ -72,4 +79,21 @@ test("public navigation works and anonymous requests cannot use AI search", asyn
   assert.equal(response.status, 401)
   const admin = await fetch(new URL("/admin", origin), { redirect: "manual" })
   assert.equal(new URL(admin.headers.get("location"), origin).pathname, "/unauthorized")
+})
+
+test("Support and preview links target their sections", async () => {
+  const help = await page("/help")
+  for (const section of ["support", "publishing", "access", "browsing"]) {
+    assert.ok(help.includes(`id="${section}"`), section)
+  }
+  for (const path of ["/", "/discover", "/data-products", "/datasets", "/documentation"]) {
+    const destinations = links(await page(path))
+    assert.ok(destinations.some((url) => url.pathname === "/help" &&
+      url.hash === "#support" && url.searchParams.get("from") === path), path)
+  }
+  const product = await page("/discover/product/6")
+  assert.ok(product.includes('id="preview"'))
+  const actions = links(product).filter((url) => url.hash === "#preview")
+  assert.equal(actions.length, 2)
+  assert.ok(actions.every((url) => url.pathname === "/discover/product/6" && !url.searchParams.has("tab")))
 })

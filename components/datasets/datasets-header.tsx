@@ -1,3 +1,4 @@
+import { CatalogLink } from "@/components/catalog-link"
 import Image from "next/image"
 
 export function DatasetsHeader() {
@@ -12,9 +13,9 @@ export function DatasetsHeader() {
             tabular, relational, analytics, visualization, document-based, and raw datasets
           </span>
           .{" "}
-          <a href="/help#browsing" className="text-[#9e1b32] hover:underline">
+          <CatalogLink href="/help#browsing" className="text-[#9e1b32] hover:underline">
             Learn more
-          </a>{" "}
+          </CatalogLink>{" "}
           about data types, creating, and collaborating.
         </p>
       </div>

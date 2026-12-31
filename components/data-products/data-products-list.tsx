@@ -1,13 +1,13 @@
 import Image from "next/image"
 import { Lock, Star, Users, BarChart2, PieChart, TrendingUp, Award, BookOpen } from "lucide-react"
-import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 import type { Product } from "@/lib/products"
 
 export function DataProductsList({ items }: { items: Product[] }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
       {items.map((product) => (
-        <Link
+        <CatalogLink
           href={`/discover/product/${product.id}`}
           key={product.id}
           className="border rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow"
@@ -75,7 +75,7 @@ export function DataProductsList({ items }: { items: Product[] }) {
               </div>
             </div>
           </div>
-        </Link>
+        </CatalogLink>
       ))}
     </div>
   )

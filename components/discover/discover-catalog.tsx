@@ -1,7 +1,7 @@
 "use client"
 
 import { useCatalogParams } from "@/hooks/use-catalog-params"
-import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 import { datasetAccess } from "@/lib/datasets"
 import { searchDatasets, searchProducts } from "@/lib/catalog"
 import { Button } from "@/components/ui/button"
@@ -73,9 +73,9 @@ export function DiscoverCatalog() {
             <ul className="mb-5 divide-y rounded-lg border bg-white">
               {datasets.map((dataset) => (
                 <li key={dataset.id}>
-                  <Link className="block p-4 hover:underline" href={`/datasets/${dataset.id}`}>
+                  <CatalogLink className="block p-4 hover:underline" href={`/datasets/${dataset.id}`}>
                     <strong>{dataset.title}</strong> · Dataset · {dataset.typeLabel} · {datasetAccess(dataset)}
-                  </Link>
+                  </CatalogLink>
                 </li>
               ))}
             </ul>

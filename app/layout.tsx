@@ -1,4 +1,6 @@
 import type React from "react"
+import { Suspense } from "react"
+import { CatalogNavigation } from "@/hooks/use-catalog-params"
 import type { Metadata } from "next"
 import { SessionProvider } from "@/components/session-provider"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -60,6 +62,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+          <Suspense fallback={null}><CatalogNavigation /></Suspense>
           <SessionProvider signInAvailable={authOptions.providers.length > 0}>{children}</SessionProvider>
         </ThemeProvider>
       </body>

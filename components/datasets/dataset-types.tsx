@@ -1,6 +1,6 @@
 import { datasets } from "@/lib/datasets"
 import { FileSpreadsheet, Database, BarChart, PieChart, FileText, FileCode } from "lucide-react"
-import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 
 export function DatasetTypes() {
   const datasetTypes = [
@@ -56,7 +56,7 @@ export function DatasetTypes() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
         {datasetTypes.map((type) => (
-          <Link
+          <CatalogLink
             key={type.id}
             href={`/datasets/type/${type.id}`}
             className="border rounded-lg p-4 hover:shadow-md transition-shadow flex items-start gap-4 group"
@@ -69,7 +69,7 @@ export function DatasetTypes() {
               </h3>
               <p className="text-sm text-gray-600 mt-1">{type.description}</p>
             </div>
-          </Link>
+          </CatalogLink>
         ))}
       </div>
     </div>

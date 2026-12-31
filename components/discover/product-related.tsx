@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 import { products, type Product } from "@/lib/products"
 import { categories } from "./discover-categories"
 
@@ -18,7 +18,7 @@ export function ProductRelated({ product }: { product: Product }) {
       <div className="p-4">
         <div className="space-y-4">
           {relatedProducts.map((product) => (
-            <Link
+            <CatalogLink
               href={`/discover/product/${product.id}`}
               key={product.id}
               className="flex items-center gap-3 p-2 hover:bg-gray-50 rounded-md transition-colors"
@@ -31,7 +31,7 @@ export function ProductRelated({ product }: { product: Product }) {
                 className="rounded-md object-cover"
               />
               <span className="text-sm font-medium text-gray-700 hover:text-[#9e1b32]">{product.title}</span>
-            </Link>
+            </CatalogLink>
           ))}
         </div>
       </div>

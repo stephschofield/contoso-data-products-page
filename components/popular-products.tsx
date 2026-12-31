@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 import Image from "next/image"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -29,7 +30,7 @@ export function PopularProducts() {
                   <Badge variant="outline" className="capitalize">{product.tags[0]}</Badge>
                   <Badge variant="secondary" className="capitalize">{product.access}</Badge>
                 </div>
-                <CardTitle className="text-lg"><Link href={`/discover/product/${product.id}`}>{product.title}</Link></CardTitle>
+                <CardTitle className="text-lg"><CatalogLink href={`/discover/product/${product.id}`}>{product.title}</CatalogLink></CardTitle>
               </CardHeader>
               <CardContent className="p-4 pt-0">
                 <p className="text-sm text-muted-foreground">{product.description}</p>
@@ -37,9 +38,9 @@ export function PopularProducts() {
               <CardFooter className="p-4 border-t">
                 <Button asChild className="w-full">
                   {product.access === "restricted" ? (
-                    <Link href={`/request-access/${product.id}`}>Request Access</Link>
+                    <CatalogLink href={`/request-access/${product.id}`}>Request Access</CatalogLink>
                   ) : (
-                    <Link href={`/discover/product/${product.id}#preview`}>View Preview</Link>
+                    <CatalogLink href={`/discover/product/${product.id}#preview`}>View Preview</CatalogLink>
                   )}
                 </Button>
               </CardFooter>

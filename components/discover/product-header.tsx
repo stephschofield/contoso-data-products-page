@@ -5,7 +5,7 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ArrowLeft, Lock, Star, Users, Clock, Share2 } from "lucide-react"
-import Link from "next/link"
+import { BackLink, CatalogLink } from "@/components/catalog-link"
 import { PreviewLink } from "./preview-link"
 import type { Product } from "@/lib/products"
 
@@ -13,7 +13,9 @@ export function ProductHeader({ product }: { product: Product }) {
   const [shareStatus, setShareStatus] = useState("Share")
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(window.location.href)
+      const url = new URL(window.location.href)
+      url.searchParams.delete("from")
+      await navigator.clipboard.writeText(url.href)
       setShareStatus("Link copied")
     } catch {
       setShareStatus("Copy the address from your browser")
@@ -34,10 +36,10 @@ export function ProductHeader({ product }: { product: Product }) {
 
       <div className="container px-4">
         <div className="relative -mt-24 bg-white rounded-lg shadow-md p-6 border border-gray-200">
-          <Link href="/discover" className="inline-flex items-center text-sm text-contoso-blue hover:underline mb-4">
+          <BackLink fallback="/discover" className="inline-flex items-center text-sm text-contoso-blue hover:underline mb-4">
             <ArrowLeft className="h-4 w-4 mr-1" />
             Back to Data Products
-          </Link>
+          </BackLink>
 
           <div className="flex flex-wrap gap-3 justify-between items-start">
             <div>
@@ -93,7 +95,7 @@ export function ProductHeader({ product }: { product: Product }) {
                   className="border-amber-500 bg-amber-50 text-amber-700 hover:bg-amber-100 hover:text-amber-800"
                   asChild
                 >
-                  <Link href={`/request-access/${product.id}`}>Request Now</Link>
+                  <CatalogLink href={`/request-access/${product.id}`}>Request Now</CatalogLink>
                 </Button>
               ) : (
                 <PreviewLink />
