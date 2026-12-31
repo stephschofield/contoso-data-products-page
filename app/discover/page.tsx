@@ -1,10 +1,6 @@
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { DiscoverHeader } from "@/components/discover/discover-header"
-import { DiscoverFilters } from "@/components/discover/discover-filters"
-import { DiscoverProducts } from "@/components/discover/discover-products"
-import { DiscoverCategories } from "@/components/discover/discover-categories"
-import { DiscoverPopular } from "@/components/discover/discover-popular"
+import { DiscoverCatalog } from "@/components/discover/discover-catalog"
 
 export default function DiscoverPage() {
   return (
@@ -12,24 +8,7 @@ export default function DiscoverPage() {
       <Header />
 
       <main className="flex-1">
-        <DiscoverHeader />
-
-        <div className="container px-4 py-8 md:py-12">
-          <DiscoverCategories />
-
-          <div className="mt-12">
-            <DiscoverPopular />
-          </div>
-
-          <div className="mt-12">
-            <div className="flex flex-wrap justify-between items-center gap-3 mb-6">
-              <h2 className="text-2xl font-bold">All Data Products</h2>
-              <DiscoverFilters />
-            </div>
-
-            <DiscoverProducts />
-          </div>
-        </div>
+        <DiscoverCatalog />
       </main>
 
       <Footer />

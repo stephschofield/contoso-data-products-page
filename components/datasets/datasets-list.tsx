@@ -1,10 +1,10 @@
 import Image from "next/image"
-import { MoreVertical, Lock, FileSpreadsheet, BarChart, PieChart, Database, FileText, FileCode } from "lucide-react"
+import { Lock, FileSpreadsheet, BarChart, PieChart, Database, FileText, FileCode } from "lucide-react"
 import Link from "next/link"
-import { datasets } from "@/lib/datasets"
+import { datasets, datasetAccess, type Dataset } from "@/lib/datasets"
 
-export function DatasetsList({ type }: { type?: string }) {
-  const visibleDatasets = type ? datasets.filter((dataset) => dataset.type === type) : datasets
+export function DatasetsList({ type, items = datasets }: { type?: string; items?: Dataset[] }) {
+  const visibleDatasets = type ? items.filter((dataset) => dataset.type === type) : items
 
   const getTypeColor = (type: string) => {
     const colors = {
@@ -31,7 +31,7 @@ export function DatasetsList({ type }: { type?: string }) {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
       {visibleDatasets.map((dataset) => (
         <div
           key={dataset.id}
@@ -39,9 +39,6 @@ export function DatasetsList({ type }: { type?: string }) {
         >
           <div className="relative h-40">
             <Image src={dataset.image || "/placeholder.svg"} alt={dataset.title} fill className="object-cover" />
-            <button className="absolute top-2 right-2 p-1 rounded-full bg-white/80 hover:bg-white">
-              <MoreVertical className="h-5 w-5 text-gray-600" />
-            </button>
             <div className={`absolute top-2 left-2 px-2 py-1 rounded-md ${getTypeColor(dataset.type)}`}>
               <div className="flex items-center gap-1">
                 {getTypeIcon(dataset.type)}
@@ -51,17 +48,17 @@ export function DatasetsList({ type }: { type?: string }) {
           </div>
 
           <div className="p-4">
-            <div className="flex justify-between items-start">
-              <h3 className="font-medium text-lg line-clamp-1">{dataset.title}</h3>
+            <div className="flex flex-wrap gap-1 justify-between items-start">
+              <h3 className="font-medium text-lg"><Link className="hover:underline" href={`/datasets/${dataset.id}`}>{dataset.title}</Link></h3>
             </div>
 
             <div className="mt-2 text-sm text-gray-600">
-              <div className="flex justify-between">
+              <div className="flex flex-wrap gap-1 justify-between">
                 <span>{dataset.author}</span>
                 <span>Updated {dataset.updatedDays} days ago</span>
               </div>
 
-              <div className="flex justify-between mt-1">
+              <div className="flex flex-wrap gap-1 justify-between mt-1">
                 <div className="flex items-center gap-1">
                   <span>Usability {dataset.usability}</span>
                 </div>
@@ -69,7 +66,7 @@ export function DatasetsList({ type }: { type?: string }) {
               </div>
             </div>
 
-            <div className="mt-3 flex justify-between items-center">
+            <div className="mt-3 flex flex-wrap gap-1 justify-between items-center">
               <div className="flex space-x-1">
                 {dataset.icons.includes("excel") && (
                   <div className="w-6 h-6 flex items-center justify-center bg-green-100 rounded-full">
@@ -103,10 +100,10 @@ export function DatasetsList({ type }: { type?: string }) {
                 )}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <div className="flex items-center gap-1 text-gray-600">
-                  <span className="text-xs">-</span>
-                  <span className="text-sm">{dataset.downloads}</span>
+                  <span className="text-xs">{datasetAccess(dataset)} ·</span>
+                  <span className="text-sm">{dataset.downloads} downloads</span>
                 </div>
 
                 {dataset.isPrivate && <Lock className="h-4 w-4 text-gray-500" />}

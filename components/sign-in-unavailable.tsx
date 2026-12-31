@@ -14,7 +14,7 @@ export function SignInUnavailable() {
       </CardHeader>
       <CardContent>
         <Button asChild>
-          <Link href="/">Browse data products</Link>
+          <Link href="/discover">Browse data products</Link>
         </Button>
       </CardContent>
     </Card>

@@ -3,88 +3,17 @@ import { generateText } from "ai"
 import { openai } from "@ai-sdk/openai"
 import { getServerSession } from "next-auth/next"
 import { authOptions } from "@/lib/auth-options"
+import { products } from "@/lib/products"
+import { datasets } from "@/lib/datasets"
 
-// Mock database of data products and datasets
-const dataProducts = [
-  {
-    id: 1,
-    title: "Student Demographics Analysis",
-    type: "product",
-    description: "Comprehensive breakdown of student population by various demographic factors",
-    image: "/images/student-demographics.jpeg",
-    link: "/discover/product/1",
-    tags: ["demographics", "analytics", "enrollment"],
-    keywords: ["demographics", "student", "population", "diversity", "ethnicity", "gender", "age"],
-  },
-  {
-    id: 2,
-    title: "Enrollment Analytics",
-    type: "product",
-    description: "Track and analyze enrollment trends, demographics, and projections",
-    image: "/images/enrollment-analytics.jpeg",
-    link: "/discover/product/2",
-    tags: ["enrollment", "analytics", "trends"],
-    keywords: ["enrollment", "trends", "registration", "admissions", "student numbers"],
-  },
-  {
-    id: 3,
-    title: "Campus Resource Utilization",
-    type: "product",
-    description: "Monitor usage patterns of campus facilities and resources",
-    image: "/images/campus-resource-utilization.jpeg",
-    link: "/discover/product/3",
-    tags: ["sustainability", "operations", "utilities"],
-    keywords: ["campus", "resources", "facilities", "usage", "utilization", "buildings"],
-  },
-  {
-    id: 4,
-    title: "Course Enrollment Patterns",
-    type: "product",
-    description: "Analysis of enrollment trends, popular courses, and scheduling optimization",
-    image: "/images/course-enrollment.jpeg",
-    link: "/discover/product/4",
-    tags: ["courses", "enrollment", "scheduling"],
-    keywords: ["courses", "enrollment", "scheduling", "popular courses", "class size", "demand"],
-  },
-  {
-    id: 5,
-    title: "Alumni Career Outcomes",
-    type: "product",
-    description: "Employment statistics, career paths, and success metrics for graduates",
-    image: "/images/alumni-careers.jpeg",
-    link: "/discover/product/5",
-    tags: ["alumni", "careers", "outcomes"],
-    keywords: ["alumni", "careers", "jobs", "employment", "graduates", "outcomes"],
-  },
-  {
-    id: 6,
-    title: "Library Resource Usage",
-    type: "product",
-    description: "Statistics on library visits, resource checkouts, and digital access",
-    image: "/images/library-resource-usage.jpeg",
-    link: "/discover/product/6",
-    tags: ["library", "resources", "usage"],
-    keywords: ["library", "books", "resources", "checkouts", "digital", "usage"],
-  },
-]
-
-const datasets = [
-  {
-    id: 101,
-    title: "Course Demand Dataset",
-    type: "dataset",
-    description: "Raw data on course registrations and waitlists for the past 5 years",
-    tags: ["raw data", "courses", "historical"],
-    keywords: ["courses", "demand", "registration", "waitlist", "historical"],
-  },
-  {
-    id: 102,
-    title: "Student Demographics Raw Data",
-    type: "dataset",
-    description: "Anonymized student demographic information by semester",
-    tags: ["demographics", "raw data", "students"],
-    keywords: ["demographics", "students", "raw data", "anonymized"],
-  },
+const allItems = [
+  ...products.map(({ id, title, description, tags, keywords, image }) => ({
+    id, title, description, tags, keywords, image, type: "product", link: `/discover/product/${id}`,
+  })),
+  ...datasets.map(({ id, title, typeLabel, size, image }) => ({
+    id, title, description: `${typeLabel} · ${size}`, tags: [typeLabel], keywords: [typeLabel],
+    image, type: "dataset", link: `/datasets/${id}`,
+  })),
 ]
 
 export async function POST(request: Request) {
@@ -97,7 +26,7 @@ export async function POST(request: Request) {
   try {
     const { query } = await request.json()
 
-    if (!query || typeof query !== "string") {
+    if (typeof query !== "string" || !query.trim()) {
       return NextResponse.json({ error: "Invalid query" }, { status: 400 })
     }
 
@@ -112,14 +41,13 @@ export async function POST(request: Request) {
         Keep your response under 150 words and focus on being helpful.
         
         Available data products and datasets:
-        ${JSON.stringify([...dataProducts, ...datasets])}
+        ${JSON.stringify(allItems)}
       `,
     })
 
     // Simple keyword matching for demo purposes
     // In a real implementation, you would use vector search or more sophisticated matching
-    const allItems = [...dataProducts, ...datasets]
-    const queryTerms = query.toLowerCase().split(/\s+/)
+    const queryTerms = query.trim().toLowerCase().split(/\s+/)
 
     const results = allItems
       .map((item) => {

@@ -2,13 +2,12 @@ import Image from "next/image"
 import Link from "next/link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { DocumentationBrowser } from "@/components/documentation-browser"
+import { TabsContent } from "@/components/ui/tabs"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
-  FileText,
-  BookOpen,
   Code,
   Youtube,
   Github,
@@ -19,9 +18,7 @@ import {
   Server,
   Database,
   Globe,
-  Search,
   Lightbulb,
-  MessageSquare,
 } from "lucide-react"
 
 export default function DocumentationPage() {
@@ -30,56 +27,11 @@ export default function DocumentationPage() {
       <Header />
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <div className="bg-contoso-blue text-white">
-          <div className="container px-4 py-16 md:py-24">
-            <div className="max-w-3xl mx-auto">
-              <div className="flex items-center gap-2 mb-4">
-                <BookOpen className="h-6 w-6" />
-                <h1 className="text-4xl md:text-5xl font-bold">Documentation</h1>
-              </div>
-              <p className="text-lg md:text-xl mb-8 text-white/90">
-                Everything you need to know about deploying Azure resources with our platform
-              </p>
-
-              <div className="relative max-w-xl">
-                <input
-                  type="search"
-                  placeholder="Search documentation..."
-                  className="w-full px-5 py-4 pr-12 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-white"
-                />
-                <Search className="absolute right-4 top-4 h-6 w-6 text-gray-500" />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Main Content */}
-        <div className="container px-4 py-12">
-          <Tabs defaultValue="getting-started" className="w-full">
-            <TabsList className="grid w-full grid-cols-4 mb-8">
-              <TabsTrigger value="getting-started" className="flex items-center gap-2 py-3">
-                <Lightbulb className="h-4 w-4" />
-                <span>Getting Started</span>
-              </TabsTrigger>
-              <TabsTrigger value="resources" className="flex items-center gap-2 py-3">
-                <Server className="h-4 w-4" />
-                <span>Resources</span>
-              </TabsTrigger>
-              <TabsTrigger value="tutorials" className="flex items-center gap-2 py-3">
-                <PlayCircle className="h-4 w-4" />
-                <span>Tutorials</span>
-              </TabsTrigger>
-              <TabsTrigger value="api" className="flex items-center gap-2 py-3">
-                <Code className="h-4 w-4" />
-                <span>API Reference</span>
-              </TabsTrigger>
-            </TabsList>
-
+        <DocumentationBrowser>
             {/* Getting Started Tab */}
-            <TabsContent value="getting-started">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="md:col-span-2 space-y-8">
+            <TabsContent forceMount className="data-[state=inactive]:hidden" value="getting-started" data-topic="getting-started">
+              <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                <div className="xl:col-span-2 space-y-8">
                   <div>
                     <h2 className="text-3xl font-bold mb-4">Getting Started with Azure Resource Deployment</h2>
                     <p className="text-gray-600 mb-6">
@@ -285,13 +237,11 @@ export default function DocumentationPage() {
                       <CardTitle className="text-lg">Need Help?</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                      <Button variant="outline" className="w-full flex items-center gap-2">
-                        <MessageSquare className="h-4 w-4" />
-                        Contact Support
+                      <Button asChild variant="outline" className="w-full">
+                        <Link href="/help">Help Center</Link>
                       </Button>
-                      <Button variant="outline" className="w-full flex items-center gap-2">
-                        <FileText className="h-4 w-4" />
-                        Submit Feedback
+                      <Button asChild variant="outline" className="w-full">
+                        <a href="https://github.com/stephschofield/contoso-data-products-page/issues">Submit Feedback</a>
                       </Button>
                     </CardContent>
                   </Card>
@@ -300,9 +250,9 @@ export default function DocumentationPage() {
             </TabsContent>
 
             {/* Resources Tab */}
-            <TabsContent value="resources">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="md:col-span-2 space-y-8">
+            <TabsContent forceMount className="data-[state=inactive]:hidden" value="resources" data-topic="resources">
+              <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                <div className="xl:col-span-2 space-y-8">
                   <div>
                     <h2 className="text-3xl font-bold mb-4">Resource Types</h2>
                     <p className="text-gray-600 mb-6">
@@ -411,12 +361,12 @@ export default function DocumentationPage() {
                           <p className="text-sm text-gray-600 mb-4">
                             Deploy a comprehensive data analytics platform with workspaces, lakehouses, and warehouses.
                           </p>
-                          <div className="flex justify-between">
+                          <div className="flex flex-wrap gap-2 justify-between">
                             <Badge variant="outline" className="flex items-center gap-1">
                               <FileCode2 className="h-3 w-3" />
                               Terraform
                             </Badge>
-                            <Button size="sm">Use Template</Button>
+                            <span className="text-sm text-gray-600">Example only</span>
                           </div>
                         </CardContent>
                       </Card>
@@ -430,12 +380,12 @@ export default function DocumentationPage() {
                           <p className="text-sm text-gray-600 mb-4">
                             Deploy a complete web application stack with App Service, SQL Database, and Storage Account.
                           </p>
-                          <div className="flex justify-between">
+                          <div className="flex flex-wrap gap-2 justify-between">
                             <Badge variant="outline" className="flex items-center gap-1">
                               <Braces className="h-3 w-3" />
                               Bicep
                             </Badge>
-                            <Button size="sm">Use Template</Button>
+                            <span className="text-sm text-gray-600">Example only</span>
                           </div>
                         </CardContent>
                       </Card>
@@ -450,7 +400,7 @@ export default function DocumentationPage() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="space-y-2">
-                        <div className="relative aspect-video rounded-md overflow-hidden">
+                        <a href="https://www.youtube.com/@MicrosoftISD" aria-label="Browse tutorials on the Microsoft ISD channel" className="block relative aspect-video rounded-md overflow-hidden">
                           <Image
                             src="/placeholder.svg?height=200&width=320&text=Fabric+Deployment+Tutorial"
                             alt="Fabric Deployment Tutorial"
@@ -462,7 +412,7 @@ export default function DocumentationPage() {
                               <PlayCircle className="h-8 w-8 text-white" />
                             </div>
                           </div>
-                        </div>
+                        </a>
                         <h4 className="font-medium">Fabric Deployment Tutorial</h4>
                         <p className="text-xs text-gray-600">Learn how to deploy Fabric resources</p>
                       </div>
@@ -490,23 +440,17 @@ export default function DocumentationPage() {
                       <div className="border-b pb-3">
                         <h4 className="font-medium mb-1">Fabric Workspaces</h4>
                         <p className="text-xs text-gray-600">Documentation for Fabric workspace deployment</p>
-                        <Button variant="link" size="sm" className="p-0 h-auto mt-1">
-                          Read More
-                        </Button>
+                        <Button asChild variant="link" className="h-auto p-0"><a href="https://learn.microsoft.com/en-us/fabric/">Read More</a></Button>
                       </div>
                       <div className="border-b pb-3">
                         <h4 className="font-medium mb-1">Azure Virtual Networks</h4>
                         <p className="text-xs text-gray-600">Documentation for virtual network deployment</p>
-                        <Button variant="link" size="sm" className="p-0 h-auto mt-1">
-                          Read More
-                        </Button>
+                        <Button asChild variant="link" className="h-auto p-0"><a href="https://learn.microsoft.com/en-us/azure/virtual-network/">Read More</a></Button>
                       </div>
                       <div>
                         <h4 className="font-medium mb-1">Storage Accounts</h4>
                         <p className="text-xs text-gray-600">Documentation for storage account deployment</p>
-                        <Button variant="link" size="sm" className="p-0 h-auto mt-1">
-                          Read More
-                        </Button>
+                        <Button asChild variant="link" className="h-auto p-0"><a href="https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview">Read More</a></Button>
                       </div>
                     </CardContent>
                   </Card>
@@ -515,9 +459,9 @@ export default function DocumentationPage() {
             </TabsContent>
 
             {/* Tutorials Tab */}
-            <TabsContent value="tutorials">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="md:col-span-2 space-y-8">
+            <TabsContent forceMount className="data-[state=inactive]:hidden" value="tutorials" data-topic="tutorials">
+              <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                <div className="xl:col-span-2 space-y-8">
                   <div>
                     <h2 className="text-3xl font-bold mb-4">Video Tutorials</h2>
                     <p className="text-gray-600 mb-6">
@@ -526,7 +470,7 @@ export default function DocumentationPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                       <div className="space-y-2">
-                        <div className="relative aspect-video rounded-md overflow-hidden border">
+                        <a href="https://www.youtube.com/@MicrosoftISD" aria-label="Browse tutorials on the Microsoft ISD channel" className="block relative aspect-video rounded-md overflow-hidden border">
                           <Image
                             src="/placeholder.svg?height=200&width=320&text=Getting+Started"
                             alt="Getting Started with Azure Resource Deployment"
@@ -538,7 +482,7 @@ export default function DocumentationPage() {
                               <PlayCircle className="h-8 w-8 text-white" />
                             </div>
                           </div>
-                        </div>
+                        </a>
                         <h3 className="font-medium text-lg">Getting Started with Azure Resource Deployment</h3>
                         <p className="text-sm text-gray-600">
                           Learn the basics of deploying Azure resources using our platform
@@ -551,7 +495,7 @@ export default function DocumentationPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <div className="relative aspect-video rounded-md overflow-hidden border">
+                        <a href="https://www.youtube.com/@MicrosoftISD" aria-label="Browse tutorials on the Microsoft ISD channel" className="block relative aspect-video rounded-md overflow-hidden border">
                           <Image
                             src="/placeholder.svg?height=200&width=320&text=Terraform+Tutorial"
                             alt="Terraform Deployment Tutorial"
@@ -563,7 +507,7 @@ export default function DocumentationPage() {
                               <PlayCircle className="h-8 w-8 text-white" />
                             </div>
                           </div>
-                        </div>
+                        </a>
                         <h3 className="font-medium text-lg">Terraform Deployment Tutorial</h3>
                         <p className="text-sm text-gray-600">Learn how to deploy Azure resources using Terraform</p>
                         <div className="flex items-center gap-2 text-xs text-gray-500">
@@ -605,7 +549,7 @@ export default function DocumentationPage() {
                               using Terraform. You&apos;ll learn how to configure the workspace, set up permissions, and
                               deploy it to your Azure subscription.
                             </p>
-                            <Button>Read Guide</Button>
+                            <Button asChild variant="link" className="h-auto p-0"><a href="https://learn.microsoft.com/en-us/fabric/fundamentals/create-workspaces">Read Guide</a></Button>
                           </div>
                         </CardContent>
                       </Card>
@@ -622,7 +566,7 @@ export default function DocumentationPage() {
                               using Bicep. You&apos;ll learn how to set up an App Service, SQL Database, and Storage Account
                               for your web application.
                             </p>
-                            <Button>Read Guide</Button>
+                            <Button asChild variant="link" className="h-auto p-0"><a href="https://learn.microsoft.com/en-us/azure/app-service/overview">Read Guide</a></Button>
                           </div>
                         </CardContent>
                       </Card>
@@ -716,9 +660,9 @@ export default function DocumentationPage() {
             </TabsContent>
 
             {/* API Reference Tab */}
-            <TabsContent value="api">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="md:col-span-2 space-y-8">
+            <TabsContent forceMount className="data-[state=inactive]:hidden" value="api" data-topic="api">
+              <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                <div className="xl:col-span-2 space-y-8">
                   <div>
                     <h2 className="text-3xl font-bold mb-4">API Reference</h2>
                     <p className="text-gray-600 mb-6">
@@ -739,7 +683,7 @@ export default function DocumentationPage() {
                               <p className="text-sm text-gray-600 mb-2">
                                 Retrieve a list of all deployments for the authenticated user.
                               </p>
-                              <div className="bg-gray-50 p-3 rounded-md text-sm font-mono">
+                              <div className="bg-gray-50 p-3 rounded-md text-sm font-mono break-all">
                                 GET https://api.example.com/api/deployments
                               </div>
                             </div>
@@ -749,7 +693,7 @@ export default function DocumentationPage() {
                               <p className="text-sm text-gray-600 mb-2">
                                 Create a new deployment with the specified configuration.
                               </p>
-                              <div className="bg-gray-50 p-3 rounded-md text-sm font-mono">
+                              <div className="bg-gray-50 p-3 rounded-md text-sm font-mono break-all">
                                 POST https://api.example.com/api/deployments
                               </div>
                             </div>
@@ -757,7 +701,7 @@ export default function DocumentationPage() {
                             <div>
                               <h4 className="font-medium mb-2">GET /api/deployments/{"{id}"}</h4>
                               <p className="text-sm text-gray-600 mb-2">Retrieve details for a specific deployment.</p>
-                              <div className="bg-gray-50 p-3 rounded-md text-sm font-mono">
+                              <div className="bg-gray-50 p-3 rounded-md text-sm font-mono break-all">
                                 GET https://api.example.com/api/deployments/123
                               </div>
                             </div>
@@ -777,7 +721,7 @@ export default function DocumentationPage() {
                               <p className="text-sm text-gray-600 mb-2">
                                 Retrieve a list of all available deployment templates.
                               </p>
-                              <div className="bg-gray-50 p-3 rounded-md text-sm font-mono">
+                              <div className="bg-gray-50 p-3 rounded-md text-sm font-mono break-all">
                                 GET https://api.example.com/api/templates
                               </div>
                             </div>
@@ -785,7 +729,7 @@ export default function DocumentationPage() {
                             <div>
                               <h4 className="font-medium mb-2">GET /api/templates/{"{id}"}</h4>
                               <p className="text-sm text-gray-600 mb-2">Retrieve details for a specific template.</p>
-                              <div className="bg-gray-50 p-3 rounded-md text-sm font-mono">
+                              <div className="bg-gray-50 p-3 rounded-md text-sm font-mono break-all">
                                 GET https://api.example.com/api/templates/fabric-workspace
                               </div>
                             </div>
@@ -796,7 +740,7 @@ export default function DocumentationPage() {
                   </div>
 
                   <div>
-                    <h2 className="text-2xl font-bold mb-4">API Authentication</h2>
+                    <h2 className="text-2xl font-bold mb-4" id="authentication">API Authentication</h2>
                     <Card>
                       <CardHeader>
                         <CardTitle>Authentication</CardTitle>
@@ -848,49 +792,15 @@ export default function DocumentationPage() {
                 <div className="space-y-6">
                   <Card>
                     <CardHeader className="pb-2">
-                      <CardTitle className="text-lg">API SDKs</CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
-                      <div className="border-b pb-3">
-                        <h4 className="font-medium mb-1">JavaScript SDK</h4>
-                        <p className="text-xs text-gray-600">Official JavaScript SDK for our API</p>
-                        <Button variant="link" size="sm" className="p-0 h-auto mt-1">
-                          View Documentation
-                        </Button>
-                      </div>
-                      <div className="border-b pb-3">
-                        <h4 className="font-medium mb-1">Python SDK</h4>
-                        <p className="text-xs text-gray-600">Official Python SDK for our API</p>
-                        <Button variant="link" size="sm" className="p-0 h-auto mt-1">
-                          View Documentation
-                        </Button>
-                      </div>
-                      <div>
-                        <h4 className="font-medium mb-1">.NET SDK</h4>
-                        <p className="text-xs text-gray-600">Official .NET SDK for our API</p>
-                        <Button variant="link" size="sm" className="p-0 h-auto mt-1">
-                          View Documentation
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  <Card>
-                    <CardHeader className="pb-2">
                       <CardTitle className="text-lg">API Resources</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                      <Button variant="outline" className="w-full flex items-center gap-2">
-                        <FileText className="h-4 w-4" />
-                        API Reference Guide
+                      <p className="text-sm text-gray-600">These API examples illustrate deployment requests. No live API or SDK is provided for this demo.</p>
+                      <Button asChild variant="outline" className="w-full">
+                        <a href="#authentication">Authentication example</a>
                       </Button>
-                      <Button variant="outline" className="w-full flex items-center gap-2">
-                        <Code className="h-4 w-4" />
-                        Sample Code
-                      </Button>
-                      <Button variant="outline" className="w-full flex items-center gap-2">
-                        <Github className="h-4 w-4" />
-                        GitHub Repository
+                      <Button asChild variant="outline" className="w-full">
+                        <a href="https://github.com/stephschofield/contoso-data-products-page">GitHub Repository</a>
                       </Button>
                     </CardContent>
                   </Card>
@@ -900,21 +810,18 @@ export default function DocumentationPage() {
                       <CardTitle className="text-lg">Need Help?</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                      <Button variant="outline" className="w-full flex items-center gap-2">
-                        <MessageSquare className="h-4 w-4" />
-                        Contact API Support
+                      <Button asChild variant="outline" className="w-full">
+                        <Link href="/help">Help Center</Link>
                       </Button>
-                      <Button variant="outline" className="w-full flex items-center gap-2">
-                        <FileText className="h-4 w-4" />
-                        Report API Issue
+                      <Button asChild variant="outline" className="w-full">
+                        <a href="https://github.com/stephschofield/contoso-data-products-page/issues">Report API Issue</a>
                       </Button>
                     </CardContent>
                   </Card>
                 </div>
               </div>
             </TabsContent>
-          </Tabs>
-        </div>
+        </DocumentationBrowser>
       </main>
 
       <Footer />

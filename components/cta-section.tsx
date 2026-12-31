@@ -12,11 +12,11 @@ export function CTASection() {
               Join our data community and discover insights that can transform your research and decision-making.
             </p>
           </div>
-          <div className="flex flex-col gap-2 min-[400px]:flex-row">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <Button asChild size="lg" className="px-8 bg-white text-contoso-orange hover:bg-white/90">
               <Link href="/discover">Explore Data Products</Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="px-8 border-white text-white hover:bg-white/10">
+            <Button asChild size="lg" variant="outline" className="px-8 border-white bg-transparent text-white hover:bg-white/10">
               <Link href="/documentation">Learn More</Link>
             </Button>
           </div>

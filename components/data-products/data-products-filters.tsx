@@ -1,43 +1,46 @@
 "use client"
 
-import { useState } from "react"
+import { useCatalogParams } from "@/hooks/use-catalog-params"
 import { Button } from "@/components/ui/button"
-import { Filter } from "lucide-react"
+import { searchProducts } from "@/lib/catalog"
+import { CatalogSearch } from "@/components/catalog-search"
+import { categories } from "@/components/discover/discover-categories"
+import { DataProductsList } from "./data-products-list"
 
 export function DataProductsFilters() {
-  const [activeFilter, setActiveFilter] = useState("all")
-
-  const filters = [
-    { id: "all", label: "All Products" },
-    { id: "analytics", label: "Analytics" },
-    { id: "dashboards", label: "Dashboards" },
-    { id: "reports", label: "Reports" },
-    { id: "visualizations", label: "Visualizations" },
-    { id: "apis", label: "APIs" },
-  ]
+  const { query, setQuery, params, update } = useCatalogParams()
+  const filters = ["All Products", "Analytics", "Dashboards", "Reports", "Visualizations", "APIs"]
+  const activeFilter = filters.find((filter) => filter === params.get("category")) ?? "All Products"
+  const category = categories.find((item) => item.name === activeFilter)
+  const items = searchProducts(query).filter((item) => {
+    if (activeFilter === "Analytics") return item.tags.includes("analytics")
+    return !category || category.featuredIds.includes(item.id)
+  })
 
   return (
-    <div className="mt-4 flex justify-between">
-      <div className="flex space-x-1">
+    <>
+      <CatalogSearch label="Search data products" query={query} onChange={setQuery} />
+      <div className="mt-4 flex flex-wrap gap-2">
         {filters.map((filter) => (
           <button
-            key={filter.id}
-            className={`px-3 py-1.5 text-sm rounded-md ${
-              activeFilter === filter.id
-                ? "bg-contoso-orange text-white"
-                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-            }`}
-            onClick={() => setActiveFilter(filter.id)}
+            key={filter}
+            className="px-3 py-2 text-sm rounded-md bg-gray-100 hover:bg-gray-200 aria-pressed:bg-orange-700 aria-pressed:text-white"
+            aria-pressed={activeFilter === filter}
+            onClick={() => update({ category: filter })}
           >
-            {filter.label}
+            {filter}
           </button>
         ))}
+        <Button variant="outline" onClick={() => update({ q: "", category: "" })}>
+          Clear Filters
+        </Button>
       </div>
-
-      <Button variant="outline" size="sm" className="flex items-center gap-1">
-        <Filter className="h-4 w-4" />
-        <span>Filters</span>
-      </Button>
-    </div>
+      <section className="mt-8 scroll-mt-6" id="results" tabIndex={-1}>
+        <h2 role="status" className="text-xl font-bold mb-4">
+          {items.length ? `Data Products (${items.length})` : "No matching data products"}
+        </h2>
+        <DataProductsList items={items} />
+      </section>
+    </>
   )
 }
