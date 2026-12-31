@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { BackLink } from "@/components/catalog-link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 
@@ -7,6 +8,7 @@ export default function HelpPage() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="container mx-auto max-w-3xl flex-1 space-y-8 px-5 py-10">
+        <BackLink className="inline-block text-sm underline">Back to results</BackLink>
         <h1 className="text-3xl font-bold">Catalog Help Center</h1>
         <section id="browsing" className="space-y-3">
           <h2 className="text-xl font-semibold">Find a product or dataset</h2>
@@ -32,7 +34,7 @@ export default function HelpPage() {
           </p>
         </section>
         <section id="publishing" className="space-y-3">
-          <h2 className="text-xl font-semibold">Publishing and support</h2>
+          <h2 id="support" tabIndex={-1} className="scroll-mt-4 text-xl font-semibold">Publishing and support</h2>
           <p>
             This demo has no upload form. To suggest a catalog change or report a problem, use the{" "}
             <a className="underline" href="https://github.com/stephschofield/contoso-data-products-page/issues">

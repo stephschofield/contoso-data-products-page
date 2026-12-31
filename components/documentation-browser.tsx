@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { useCatalogParams } from "@/hooks/use-catalog-params"
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { BookOpen, Code, Lightbulb, PlayCircle, Search, Server } from "lucide-react"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
@@ -13,8 +14,8 @@ const topics = [
 
 export function DocumentationBrowser({ children }: { children: ReactNode }) {
   const [active, setActive] = useState(topics[0].value)
-  const [query, setQuery] = useState("")
-  const [results, setResults] = useState<typeof topics>([])
+  const { query, update } = useCatalogParams()
+  const [index, setIndex] = useState<string[]>([])
   const tabs = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -31,20 +32,21 @@ export function DocumentationBrowser({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("hashchange", readHash)
   }, [])
 
-  function search(input: string) {
-    setQuery(input)
-    const terms = input.trim().toLowerCase().split(/\s+/)
-    setResults(topics.filter(({ value, label }) => {
-      const content = tabs.current?.querySelector(`[data-topic="${value}"]`)?.textContent
-      const text = `${label} ${content}`.toLowerCase()
-      return terms.every((term) => text.includes(term))
+  // Include the mounted, inactive panels in documentation searches as well.
+  const indexTabs = useCallback((node: HTMLDivElement | null) => {
+    tabs.current = node
+    if (!node) return
+    setIndex(topics.map(({ value, label }) => {
+      const content = node.querySelector(`[data-topic="${value}"]`)?.textContent ?? ""
+      return `${label} ${content}`.toLowerCase()
     }))
-  }
+  }, [])
+  const terms = query.trim().toLowerCase().split(/\s+/)
+  const results = topics.filter((_, i) => terms.every((term) => index[i]?.includes(term)))
 
   function select(value: string, focusResults = false) {
     setActive(value)
-    setQuery("")
-    window.history.replaceState(null, "", `#${value}`)
+    update({ q: "" }, value)
     if (focusResults) {
       tabs.current?.focus()
       tabs.current?.scrollIntoView()
@@ -69,7 +71,7 @@ export function DocumentationBrowser({ children }: { children: ReactNode }) {
                 aria-label="Search documentation"
                 placeholder="Search documentation..."
                 value={query}
-                onChange={(event) => search(event.target.value)}
+                onChange={(event) => update({ q: event.target.value }, "")}
                 className="w-full bg-white px-5 py-4 pr-12 rounded-lg text-gray-900"
               />
               <button aria-label="Open first result" className="absolute right-0 top-0 p-4 text-gray-600">
@@ -90,7 +92,7 @@ export function DocumentationBrowser({ children }: { children: ReactNode }) {
         </div>
       </div>
       <div className="container px-4 py-12 [overflow-wrap:anywhere] [&_a]:whitespace-normal [&_a]:h-auto">
-        <Tabs value={active} onValueChange={select} ref={tabs} tabIndex={-1}>
+        <Tabs value={active} onValueChange={select} ref={indexTabs} tabIndex={-1}>
           <TabsList className="grid w-full h-auto grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 mb-8">
             {topics.map(({ value, label, icon: Icon }) => (
               <TabsTrigger key={value} value={value} className="gap-2 py-3 px-1">

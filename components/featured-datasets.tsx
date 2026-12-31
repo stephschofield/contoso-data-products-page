@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { datasets, datasetAccess } from "@/lib/datasets"
@@ -31,9 +32,9 @@ export function FeaturedDatasets() {
                 {dataset.author} · {dataset.size} · {datasetAccess(dataset)}
               </CardContent>
               <CardFooter className="p-4 border-t bg-muted/50">
-                <Link href={`/datasets/${dataset.id}`} className="text-sm font-medium text-contoso-orange hover:underline">
+                <CatalogLink href={`/datasets/${dataset.id}`} className="text-sm font-medium text-contoso-orange hover:underline">
                   View Dataset →
-                </Link>
+                </CatalogLink>
               </CardFooter>
             </Card>
           ))}

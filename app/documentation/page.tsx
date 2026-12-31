@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { DocumentationBrowser } from "@/components/documentation-browser"
@@ -238,7 +239,7 @@ export default function DocumentationPage() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <Button asChild variant="outline" className="w-full">
-                        <Link href="/help">Help Center</Link>
+                        <CatalogLink href="/help#support">Help Center</CatalogLink>
                       </Button>
                       <Button asChild variant="outline" className="w-full">
                         <a href="https://github.com/stephschofield/contoso-data-products-page/issues">Submit Feedback</a>
@@ -811,7 +812,7 @@ export default function DocumentationPage() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <Button asChild variant="outline" className="w-full">
-                        <Link href="/help">Help Center</Link>
+                        <CatalogLink href="/help#support">Help Center</CatalogLink>
                       </Button>
                       <Button asChild variant="outline" className="w-full">
                         <a href="https://github.com/stephschofield/contoso-data-products-page/issues">Report API Issue</a>

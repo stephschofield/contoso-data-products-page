@@ -2,7 +2,7 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Lock, Users, Clock, ExternalLink } from "lucide-react"
-import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 import { products, type Product } from "@/lib/products"
 
 export function DiscoverProducts({ items = products, ids }: { items?: Product[]; ids?: number[] }) {
@@ -16,7 +16,7 @@ export function DiscoverProducts({ items = products, ids }: { items?: Product[];
           className="bg-white rounded-lg border border-gray-200 p-4 hover:border-contoso-blue hover:shadow-sm transition-all"
         >
           <div className="flex flex-col gap-4 md:flex-row">
-            <Link href={`/discover/product/${product.id}`} className="flex-shrink-0 self-start">
+            <CatalogLink href={`/discover/product/${product.id}`} className="flex-shrink-0 self-start">
               <Image
                 src={product.image || "/placeholder.svg?height=120&width=120&text=No+Image"}
                 alt={product.title}
@@ -24,12 +24,12 @@ export function DiscoverProducts({ items = products, ids }: { items?: Product[];
                 height={120}
                 className="rounded-md object-cover"
               />
-            </Link>
+            </CatalogLink>
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap justify-between items-start gap-2">
                 <div>
-                  <h3 className="font-bold text-lg"><Link className="hover:underline" href={`/discover/product/${product.id}`}>{product.title}</Link></h3>
+                  <h3 className="font-bold text-lg"><CatalogLink className="hover:underline" href={`/discover/product/${product.id}`}>{product.title}</CatalogLink></h3>
                   <p className="text-sm text-gray-500">{product.department}</p>
                 </div>
 
@@ -75,7 +75,7 @@ export function DiscoverProducts({ items = products, ids }: { items?: Product[];
 
                 <div className="flex flex-wrap items-center gap-3">
                   <Button variant="outline" size="sm" asChild>
-                    <Link href={`/discover/product/${product.id}`}>View Details</Link>
+                    <CatalogLink href={`/discover/product/${product.id}`}>View Details</CatalogLink>
                   </Button>
 
                   {product.access === "restricted" ? (
@@ -85,14 +85,14 @@ export function DiscoverProducts({ items = products, ids }: { items?: Product[];
                       className="border-amber-500 bg-amber-50 text-amber-700 hover:bg-amber-100 hover:text-amber-800"
                       asChild
                     >
-                      <Link href={`/request-access/${product.id}`}>
+                      <CatalogLink href={`/request-access/${product.id}`}>
                         Request Now
                         <ExternalLink className="ml-1 h-3 w-3" />
-                      </Link>
+                      </CatalogLink>
                     </Button>
                   ) : (
                     <Button asChild size="sm" className="bg-sky-700 hover:bg-sky-800 text-white">
-                      <Link href={`/discover/product/${product.id}#preview`}>View Preview</Link>
+                      <CatalogLink href={`/discover/product/${product.id}#preview`}>View Preview</CatalogLink>
                     </Button>
                   )}
                 </div>

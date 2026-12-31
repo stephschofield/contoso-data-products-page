@@ -1,6 +1,6 @@
 import Image from "next/image"
 import { Lock, FileSpreadsheet, BarChart, PieChart, Database, FileText, FileCode } from "lucide-react"
-import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 import { datasets, datasetAccess, type Dataset } from "@/lib/datasets"
 
 export function DatasetsList({ type, items = datasets }: { type?: string; items?: Dataset[] }) {
@@ -49,7 +49,7 @@ export function DatasetsList({ type, items = datasets }: { type?: string; items?
 
           <div className="p-4">
             <div className="flex flex-wrap gap-1 justify-between items-start">
-              <h3 className="font-medium text-lg"><Link className="hover:underline" href={`/datasets/${dataset.id}`}>{dataset.title}</Link></h3>
+              <h3 className="font-medium text-lg"><CatalogLink className="hover:underline" href={`/datasets/${dataset.id}`}>{dataset.title}</CatalogLink></h3>
             </div>
 
             <div className="mt-2 text-sm text-gray-600">
@@ -111,7 +111,7 @@ export function DatasetsList({ type, items = datasets }: { type?: string; items?
             </div>
 
             <div className="mt-4">
-              <Link
+              <CatalogLink
                 href={`/datasets/${dataset.id}`}
                 className={`w-full flex justify-center py-2 px-4 rounded-md text-sm font-medium ${
                   dataset.isRestricted
@@ -120,7 +120,7 @@ export function DatasetsList({ type, items = datasets }: { type?: string; items?
                 }`}
               >
                 {dataset.isRestricted ? "View access requirements" : "View dataset details"}
-              </Link>
+              </CatalogLink>
             </div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 
 export function Footer() {
   return (
@@ -9,9 +10,9 @@ export function Footer() {
         </p>
 
         <div className="flex flex-wrap justify-center gap-4 text-xs text-gray-600">
-          <Link href="/help#access" className="hover:underline">Access</Link>
+          <CatalogLink href="/help#access" className="hover:underline">Access</CatalogLink>
           <Link href="/documentation" className="hover:underline">Documentation</Link>
-          <Link href="/help" className="hover:underline">Help Center</Link>
+          <CatalogLink href="/help" className="hover:underline">Help Center</CatalogLink>
         </div>
       </div>
     </footer>

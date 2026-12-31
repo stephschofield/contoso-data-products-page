@@ -1,6 +1,6 @@
 import { Search } from "lucide-react"
 import { Input } from "@/components/ui/input"
-import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 
 export function CatalogSearch({ label, query, onChange }: {
   label: string
@@ -29,7 +29,7 @@ export function CatalogSearch({ label, query, onChange }: {
           <Search className="h-5 w-5" />
         </button>
       </form>
-      <Link href="/help#publishing" className="text-sm underline">How to publish</Link>
+      <CatalogLink href="/help#publishing" className="text-sm underline">How to publish</CatalogLink>
     </div>
   )
 }

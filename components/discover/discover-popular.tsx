@@ -1,6 +1,6 @@
 import Image from "next/image"
 import { Star, Users, Clock } from "lucide-react"
-import Link from "next/link"
+import { CatalogLink } from "@/components/catalog-link"
 import { popularProducts } from "@/lib/products"
 
 export function DiscoverPopular() {
@@ -9,7 +9,7 @@ export function DiscoverPopular() {
       <h2 className="text-2xl font-bold mb-6">Popular Data Products</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {popularProducts.map((product) => (
-          <Link
+          <CatalogLink
             href={`/discover/product/${product.id}`}
             key={product.id}
             className="bg-white rounded-lg overflow-hidden border border-gray-200 hover:border-contoso-blue hover:shadow-md transition-all group"
@@ -51,7 +51,7 @@ export function DiscoverPopular() {
                 </div>
               </div>
             </div>
-          </Link>
+          </CatalogLink>
         ))}
       </div>
     </div>

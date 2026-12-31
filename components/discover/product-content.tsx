@@ -1,6 +1,7 @@
 import Image from "next/image"
-import Link from "next/link"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { CatalogLink } from "@/components/catalog-link"
+import { PreviewTabs } from "./preview-link"
+import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { FileSpreadsheet, Database, Code, Lock } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { datasets, datasetAccess } from "@/lib/datasets"
@@ -16,11 +17,11 @@ export function ProductContent({ product }: { product: Product }) {
   const related = datasets.filter((item) => relatedDatasets[productId]?.includes(item.id))
 
   return (
-    <section id="preview" className="scroll-mt-4 bg-white rounded-lg border border-gray-200 overflow-hidden">
+    <section id="preview" tabIndex={-1} className="scroll-mt-4 bg-white rounded-lg border border-gray-200 overflow-hidden">
       <h2 className="text-xl font-semibold p-6">Data Product Contents</h2>
-      <Tabs defaultValue="dashboard">
+      <PreviewTabs hasExamples={hasExamples}>
         <TabsList className="h-auto flex-wrap bg-gray-50 border-y w-full justify-start rounded-none">
-          <TabsTrigger value="dashboard" data-preview-tab>Preview</TabsTrigger>
+          <TabsTrigger value="dashboard">Preview</TabsTrigger>
           <TabsTrigger value="datasets">Datasets</TabsTrigger>
           {hasExamples && <TabsTrigger value="api">API</TabsTrigger>}
         </TabsList>
@@ -30,7 +31,7 @@ export function ProductContent({ product }: { product: Product }) {
               <Lock className="mx-auto h-8 w-8 text-gray-500" />
               <h3 className="font-semibold">Access required for {product.title}</h3>
               <Button asChild className="h-auto whitespace-normal">
-                <Link href={`/request-access/${product.id}`}>Request Dashboard Access</Link>
+                <CatalogLink href={`/request-access/${product.id}`}>Request Dashboard Access</CatalogLink>
               </Button>
             </div>
           ) : (
@@ -43,9 +44,9 @@ export function ProductContent({ product }: { product: Product }) {
         <TabsContent value="datasets" className="space-y-4 p-4">
           <h3 className="font-semibold">Related datasets</h3>
           {related.map((item) => (
-            <Link key={item.id} className="block underline" href={`/datasets/${item.id}`}>
+            <CatalogLink key={item.id} className="block underline" href={`/datasets/${item.id}`}>
               {item.title} · {datasetAccess(item)}
-            </Link>
+            </CatalogLink>
           ))}
           {hasExamples && (
             <details className="[overflow-wrap:anywhere]">
@@ -141,11 +142,11 @@ export function ProductContent({ product }: { product: Product }) {
                 </div>
               </div>
 
-              <Link href="/documentation#api" className="block underline">API Documentation</Link>
+              <CatalogLink href="/documentation#api" className="block underline">API Documentation</CatalogLink>
             </div>
           </TabsContent>
         )}
-      </Tabs>
+      </PreviewTabs>
     </section>
   )
 }

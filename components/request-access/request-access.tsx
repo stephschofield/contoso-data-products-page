@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { ArrowLeft, Info, CheckCircle2, Loader2 } from "lucide-react"
-import Link from "next/link"
+import { BackLink, CatalogLink } from "@/components/catalog-link"
 import { RequestAccessForm } from "@/components/request-access/request-form"
 import { RequestAccessHeader } from "@/components/request-access/request-header"
 import { RequestAccessAuth } from "@/components/request-access/request-auth"
@@ -72,13 +72,13 @@ export function RequestAccess({ item }: { item: Product }) {
               </CardContent>
               <CardFooter className="flex flex-wrap justify-center gap-4">
                 <Button variant="outline" asChild>
-                  <Link href="/discover">
+                  <BackLink fallback="/discover">
                     <ArrowLeft className="mr-2 h-4 w-4" />
                     Back to Data Products
-                  </Link>
+                  </BackLink>
                 </Button>
                 <Button asChild>
-                  <Link href={`/discover/product/${productId}`}>View Product</Link>
+                  <CatalogLink href={`/discover/product/${productId}`}>View Product</CatalogLink>
                 </Button>
               </CardFooter>
             </Card>
@@ -94,13 +94,13 @@ export function RequestAccess({ item }: { item: Product }) {
       <Header />
       <main className="flex-1 py-12">
         <div className="container px-4 max-w-4xl mx-auto">
-          <Link
+          <CatalogLink
             href={`/discover/product/${productId}`}
             className="inline-flex items-center text-sm text-[#9e1b32] hover:underline mb-6"
           >
             <ArrowLeft className="h-4 w-4 mr-1" />
             Back to {product.title}
-          </Link>
+          </CatalogLink>
 
           <RequestAccessHeader product={product} />
 
