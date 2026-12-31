@@ -2,6 +2,10 @@
 
 This document provides instructions for setting up Microsoft Entra ID (formerly Azure AD) authentication for the Cloud Fabric Deployment platform.
 
+The public catalog runs at [contoso-data-products.vercel.app](https://contoso-data-products.vercel.app/).
+While Entra is unconfigured, visitors can browse public pages and see a sign-in availability notice.
+Access requests and AI search require sign-in. The admin page also requires the admin role.
+
 ## Prerequisites
 
 - Microsoft Azure account with admin access to create app registrations
@@ -50,7 +54,7 @@ This document provides instructions for setting up Microsoft Entra ID (formerly 
 
 ## Step 5: Configure Environment Variables
 
-1. Copy the `.env.local.example` file to `.env.local`
+1. Use an untracked `.env.local` for local development and Vercel project environment variables for production.
 2. Update the following values:
    - `AZURE_AD_CLIENT_ID`: The Application (client) ID from the Overview page
    - `AZURE_AD_CLIENT_SECRET`: The client secret value you created
@@ -64,8 +68,12 @@ Before deploying to production:
 
 1. Navigate back to your app registration in the Azure portal
 2. Go to **Authentication**
-3. Add your production redirect URI: https://yourdomain.com/api/auth/callback/azure-ad
+3. Add the Web redirect URI `https://contoso-data-products.vercel.app/api/auth/callback/azure-ad`.
 4. Click **Save**
+
+Set production `NEXTAUTH_URL` to `https://contoso-data-products.vercel.app`. Keep separate session secrets
+for preview and production. Redeploy after changing the environment, then check `/api/auth/providers`.
+It should return an empty object without Entra settings and include `azure-ad` when all settings are present.
 
 ## Troubleshooting
 
@@ -74,29 +82,3 @@ Before deploying to production:
 - **Error: AADSTS65001**: Ensure the user has consent to use the application.
 
 For more information, refer to the [Microsoft Entra ID documentation](https://learn.microsoft.com/en-us/entra/identity-platform/).
-\`\`\`
-
-Finally, let's update the root layout to include the SessionProvider:
-
-\`\`\`typescriptreact file="app/layout.tsx"
-[v0-no-op-code-block-prefix]import type React from "react"
-import type { Metadata } from "next"
-import { SessionProvider } from "@/components/session-provider"
-import RootLayout from "./page"
-
-export const metadata: Metadata = {
-  title: "Cloud Fabric Deployment - University of Contoso",
-  description: "Deploy Fabric Platform with Ease",
-}
-
-export default function Layout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  return (
-    <SessionProvider>
-      <RootLayout>{children}</RootLayout>
-    </SessionProvider>
-  )
-}

@@ -1,5 +1,7 @@
 "use client"
 
+import { useSignInAvailable } from "@/components/session-provider"
+import { SignInUnavailable } from "@/components/sign-in-unavailable"
 import { useState } from "react"
 import { signIn } from "next-auth/react"
 import { useSearchParams } from "next/navigation"
@@ -12,6 +14,14 @@ export default function SignIn() {
   const searchParams = useSearchParams()
   const callbackUrl = searchParams.get("callbackUrl") || "/"
   const error = searchParams.get("error")
+
+  if (!useSignInAvailable()) {
+    return (
+      <main className="flex min-h-screen items-center bg-gray-50 p-4">
+        <SignInUnavailable />
+      </main>
+    )
+  }
 
   const handleSignIn = async () => {
     setIsLoading(true)

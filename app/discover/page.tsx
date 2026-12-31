@@ -22,7 +22,7 @@ export default function DiscoverPage() {
           </div>
 
           <div className="mt-12">
-            <div className="flex justify-between items-center mb-6">
+            <div className="flex flex-wrap justify-between items-center gap-3 mb-6">
               <h2 className="text-2xl font-bold">All Data Products</h2>
               <DiscoverFilters />
             </div>

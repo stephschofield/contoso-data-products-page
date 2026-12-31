@@ -83,7 +83,7 @@ export function DiscoverProducts({ ids }: { ids?: number[] }) {
           key={product.id}
           className="bg-white rounded-lg border border-gray-200 p-4 hover:border-contoso-blue hover:shadow-sm transition-all"
         >
-          <div className="flex gap-4">
+          <div className="flex flex-col gap-4 md:flex-row">
             <div className="flex-shrink-0">
               <Image
                 src={product.image || "/placeholder.svg?height=120&width=120&text=No+Image"}
@@ -94,8 +94,8 @@ export function DiscoverProducts({ ids }: { ids?: number[] }) {
               />
             </div>
 
-            <div className="flex-1">
-              <div className="flex justify-between items-start">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap justify-between items-start gap-2">
                 <div>
                   <h3 className="font-bold text-lg">{product.title}</h3>
                   <p className="text-sm text-gray-500">{product.department}</p>
@@ -126,7 +126,7 @@ export function DiscoverProducts({ ids }: { ids?: number[] }) {
                 ))}
               </div>
 
-              <div className="mt-4 flex items-center justify-between">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-6 text-sm text-gray-500">
                   <div className="flex items-center gap-1">
                     <Users className="h-4 w-4" />
@@ -141,7 +141,7 @@ export function DiscoverProducts({ ids }: { ids?: number[] }) {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <Button variant="outline" size="sm" asChild>
                     <Link href={`/discover/product/${product.id}`}>View Details</Link>
                   </Button>

@@ -3,6 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
+import { useSignInAvailable } from "@/components/session-provider"
 import { AISearch } from "@/components/ai-search"
 import { useSession, signIn, signOut } from "next-auth/react"
 import {
@@ -18,11 +19,12 @@ import { User, LogOut, Settings } from "lucide-react"
 
 export function Header() {
   const { data: session, status } = useSession()
+  const signInAvailable = useSignInAvailable()
   const isLoading = status === "loading"
 
   return (
     <header className="w-full border-b border-gray-100 bg-white">
-      <div className="container flex h-20 items-center justify-between">
+      <div className="container flex flex-col items-center justify-between gap-3 py-3 lg:h-20 lg:flex-row lg:py-0">
         <div className="flex items-center">
           <Link href="/" className="flex items-center justify-center">
             <Image
@@ -35,11 +37,13 @@ export function Header() {
           </Link>
         </div>
 
-        <div className="flex-1 mx-8">
-          <AISearch />
-        </div>
+        {signInAvailable && session && (
+          <div className="w-full max-w-md lg:mx-8 lg:flex-1">
+            <AISearch />
+          </div>
+        )}
 
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           <Link href="/" className="text-sm font-medium text-gray-700 hover:text-contoso-orange">
             Discover
           </Link>
@@ -50,7 +54,11 @@ export function Header() {
             Support
           </Link>
 
-          {isLoading ? (
+          {!signInAvailable ? (
+            <Link href="/auth/signin" className="text-sm text-gray-600 underline underline-offset-4">
+              Sign-in unavailable
+            </Link>
+          ) : isLoading ? (
             <div className="h-8 w-8 rounded-full bg-gray-200 animate-pulse" />
           ) : session ? (
             <DropdownMenu>
