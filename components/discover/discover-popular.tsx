@@ -1,41 +1,9 @@
 import Image from "next/image"
 import { Star, Users, Clock } from "lucide-react"
 import Link from "next/link"
+import { popularProducts } from "@/lib/products"
 
 export function DiscoverPopular() {
-  const popularProducts = [
-    {
-      id: 1,
-      title: "Student Success Dashboard",
-      description: "Comprehensive analytics on student performance and engagement metrics",
-      department: "Academic Affairs",
-      users: 1245,
-      rating: 4.8,
-      updatedDays: 3,
-      image: "/images/student-success.jpeg",
-    },
-    {
-      id: 2,
-      title: "Enrollment Analytics",
-      description: "Track and analyze enrollment trends, demographics, and projections",
-      department: "Student Services",
-      users: 987,
-      rating: 4.7,
-      updatedDays: 5,
-      image: "/images/enrollment-analytics.jpeg",
-    },
-    {
-      id: 3,
-      title: "Campus Resource Utilization",
-      description: "Monitor usage patterns of campus facilities and resources",
-      department: "Administration",
-      users: 756,
-      rating: 4.6,
-      updatedDays: 2,
-      image: "/images/campus-resource-utilization.jpeg",
-    },
-  ]
-
   return (
     <div>
       <h2 className="text-2xl font-bold mb-6">Popular Data Products</h2>

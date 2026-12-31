@@ -15,7 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { User, LogOut, Settings } from "lucide-react"
+import { LogOut } from "lucide-react"
 
 export function Header() {
   const { data: session, status } = useSession()
@@ -24,7 +24,7 @@ export function Header() {
 
   return (
     <header className="w-full border-b border-gray-100 bg-white">
-      <div className="container flex flex-col items-center justify-between gap-3 py-3 lg:h-20 lg:flex-row lg:py-0">
+      <div className="container flex flex-col items-center justify-between gap-3 py-3 lg:min-h-20 lg:flex-row">
         <div className="flex items-center">
           <Link href="/" className="flex items-center justify-center">
             <Image
@@ -43,14 +43,20 @@ export function Header() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          <Link href="/" className="text-sm font-medium text-gray-700 hover:text-contoso-orange">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <Link href="/discover" className="text-sm font-medium text-gray-700 hover:text-contoso-orange">
             Discover
+          </Link>
+          <Link href="/datasets" className="text-sm font-medium text-gray-700 hover:text-contoso-orange">
+            Datasets
+          </Link>
+          <Link href="/data-products" className="text-sm font-medium text-gray-700 hover:text-contoso-orange">
+            Data Products
           </Link>
           <Link href="/documentation" className="text-sm font-medium text-gray-700 hover:text-contoso-orange">
             Documentation
           </Link>
-          <Link href="#" className="text-sm font-medium text-gray-700 hover:text-contoso-orange">
+          <Link href="/help" className="text-sm font-medium text-gray-700 hover:text-contoso-orange">
             Support
           </Link>
 
@@ -77,15 +83,6 @@ export function Header() {
                     <span className="text-xs text-gray-500">{session.user?.email}</span>
                   </div>
                 </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                  <User className="mr-2 h-4 w-4" />
-                  <span>Profile</span>
-                </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Settings className="mr-2 h-4 w-4" />
-                  <span>Settings</span>
-                </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => signOut({ callbackUrl: "/" })}>
                   <LogOut className="mr-2 h-4 w-4" />

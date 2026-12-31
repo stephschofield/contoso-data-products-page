@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { datasets } from "@/lib/datasets"
+import { datasets, datasetAccess } from "@/lib/datasets"
 
 export default async function DatasetPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -20,7 +20,7 @@ export default async function DatasetPage({ params }: { params: Promise<{ id: st
         <dt>Downloads</dt>
         <dd>{dataset.downloads}</dd>
         <dt>Access</dt>
-        <dd>{dataset.isPrivate ? "Private" : dataset.isRestricted ? "Restricted" : "Public"}</dd>
+        <dd>{datasetAccess(dataset)}</dd>
       </dl>
       {dataset.isRestricted && (
         <p className="mt-6">Contact {dataset.author} to request access to this dataset.</p>

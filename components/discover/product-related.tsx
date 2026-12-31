@@ -1,29 +1,13 @@
 import Image from "next/image"
 import Link from "next/link"
+import { products, type Product } from "@/lib/products"
+import { categories } from "./discover-categories"
 
-interface ProductRelatedProps {
-  productId: number
-}
-
-export function ProductRelated({ productId }: ProductRelatedProps) {
-  // Mock data - in a real app, you would fetch this based on the productId
-  const relatedProducts = [
-    {
-      id: 101,
-      title: "Enrollment Trends Dashboard",
-      image: "/placeholder.svg?height=80&width=80&text=Enrollment",
-    },
-    {
-      id: 102,
-      title: "Student Success Metrics",
-      image: "/placeholder.svg?height=80&width=80&text=Success",
-    },
-    {
-      id: 103,
-      title: "Diversity & Inclusion Analytics",
-      image: "/placeholder.svg?height=80&width=80&text=Diversity",
-    },
-  ]
+export function ProductRelated({ product }: { product: Product }) {
+  const groups = categories.filter((group) => group.featuredIds.includes(product.id))
+  const relatedProducts = products
+    .filter((item) => item.id !== product.id && groups.some((group) => group.featuredIds.includes(item.id)))
+    .slice(0, 3)
 
   return (
     <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">

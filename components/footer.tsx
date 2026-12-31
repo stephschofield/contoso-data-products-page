@@ -8,16 +8,10 @@ export function Footer() {
           © {new Date().getFullYear()} Data Products Discovery. All rights reserved.
         </p>
 
-        <div className="flex items-center gap-4">
-          <Link href="#" className="text-xs text-gray-500 hover:text-[#9e1b32]">
-            Terms of Service
-          </Link>
-          <Link href="#" className="text-xs text-gray-500 hover:text-[#9e1b32]">
-            Privacy Policy
-          </Link>
-          <Link href="#" className="text-xs text-gray-500 hover:text-[#9e1b32]">
-            Help Center
-          </Link>
+        <div className="flex flex-wrap justify-center gap-4 text-xs text-gray-600">
+          <Link href="/help#access" className="hover:underline">Access</Link>
+          <Link href="/documentation" className="hover:underline">Documentation</Link>
+          <Link href="/help" className="hover:underline">Help Center</Link>
         </div>
       </div>
     </footer>

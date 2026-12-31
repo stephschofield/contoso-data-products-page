@@ -17,7 +17,7 @@ interface SearchResult {
   type: "product" | "dataset" | "answer"
   description: string
   image?: string
-  link?: string
+  link: string
   tags?: string[]
 }
 
@@ -53,7 +53,7 @@ export function AISearch() {
   }, [isOpen])
 
   const handleSearch = async () => {
-    if (!query.trim()) return
+    if (!query.trim() || isSearching) return
 
     setIsSearching(true)
     setResults([])
@@ -105,6 +105,8 @@ export function AISearch() {
       <div className="relative max-w-md cursor-pointer" onClick={() => setIsOpen(true)}>
         <Input
           type="search"
+          aria-label="Search with AI"
+          onFocus={() => setIsOpen(true)}
           placeholder="Search with AI..."
           className="pl-10 pr-4 py-2 border rounded-full w-full cursor-pointer"
           readOnly={!isOpen}
@@ -117,6 +119,7 @@ export function AISearch() {
         <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
         {isOpen && query && (
           <button
+            aria-label="Clear AI search"
             className="absolute right-3 top-2.5"
             onClick={(e) => {
               e.stopPropagation()
@@ -177,10 +180,14 @@ export function AISearch() {
           {error && (
             <div className="py-8 text-center">
               <p className="text-red-500">{error}</p>
-              <Button variant="outline" className="mt-4" onClick={() => setError("")}>
+              <Button variant="outline" className="mt-4" onClick={handleSearch}>
                 Try Again
               </Button>
             </div>
+          )}
+
+          {!isSearching && !error && aiResponse && !results.length && (
+            <p role="status">No matching items. Try another search term.</p>
           )}
 
           {!isSearching && !error && results.length > 0 && (
@@ -195,14 +202,9 @@ export function AISearch() {
                     </div>
                     <div>
                       <p className="text-gray-700">{aiResponse}</p>
-                      <div className="mt-2 flex gap-2">
-                        <Button variant="outline" size="sm" className="h-7 text-xs">
-                          Refine results
-                        </Button>
-                        <Button variant="outline" size="sm" className="h-7 text-xs">
-                          Ask follow-up
-                        </Button>
-                      </div>
+                      <Button variant="outline" size="sm" className="mt-2" onClick={() => inputRef.current?.select()}>
+                        Refine results
+                      </Button>
                     </div>
                   </div>
                 </div>
@@ -213,9 +215,9 @@ export function AISearch() {
                 <div className="space-y-4">
                   {results.map((result) => (
                     <Link
-                      href={result.link || "#"}
+                      href={result.link}
                       key={`${result.type}-${result.id}`}
-                      className="flex gap-4 p-3 rounded-lg hover:bg-gray-50 transition-colors"
+                      className="flex flex-wrap sm:flex-nowrap gap-4 p-3 rounded-lg hover:bg-gray-50 transition-colors"
                       onClick={() => setIsOpen(false)}
                     >
                       {result.image ? (
@@ -237,7 +239,7 @@ export function AISearch() {
                         </div>
                       )}
                       <div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <h4 className="font-medium">{result.title}</h4>
                           <Badge variant="outline" className="text-xs">
                             {result.type === "product" ? "Data Product" : "Dataset"}

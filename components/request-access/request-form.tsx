@@ -148,8 +148,8 @@ export function RequestAccessForm({ product, onSubmit, isSubmitting }: RequestAc
             <AlertTriangle className="h-4 w-4" />
             <AlertTitle>Important Information</AlertTitle>
             <AlertDescription>
-              This data product contains sensitive information about course enrollments and student academic patterns.
-              Misuse of this data may result in disciplinary action.
+              This is a demo request for {product.title}. Use fictional details only.
+              No request will be sent or saved.
             </AlertDescription>
           </Alert>
 
@@ -173,7 +173,7 @@ export function RequestAccessForm({ product, onSubmit, isSubmitting }: RequestAc
         </CardContent>
         <CardFooter>
           <Button type="submit" className="w-full bg-[#9e1b32] hover:bg-[#7a1522]" disabled={isSubmitting}>
-            {isSubmitting ? "Submitting Request..." : "Submit Access Request"}
+            {isSubmitting ? "Submitting Request..." : "Preview Access Request"}
           </Button>
         </CardFooter>
       </Card>

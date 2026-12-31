@@ -120,3 +120,9 @@ export const datasets = [
     image: "/images/library-resource-usage.jpeg",
   },
 ]
+
+export type Dataset = (typeof datasets)[number]
+
+export function datasetAccess(dataset: Dataset) {
+  return dataset.isPrivate ? "Private" : dataset.isRestricted ? "Restricted" : "Public"
+}
